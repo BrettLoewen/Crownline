@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Commodity" format=3 uid="uid://saxnpjwsj3sl"]
 
-[ext_resource type="Texture2D" uid="uid://cihy2r4gix177" path="res://Art/Icons/IronIngot.svg" id="1_sb5xe"]
+[ext_resource type="Texture2D" uid="uid://dw1ljbsr6j07m" path="res://Art/Icons/Wood.svg" id="1_sb5xe"]
 [ext_resource type="Script" uid="uid://bn763155mp5ok" path="res://Overworld/Commodities/Commodity.gd" id="2_utfo7"]
 
 [resource]
