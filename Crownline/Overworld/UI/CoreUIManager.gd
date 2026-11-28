@@ -79,6 +79,9 @@ func _on_unit_clicked(unitName: String) -> void:
 func _on_deselect_button_pressed() -> void:
 	overworldManager.playerController.DeselectUnit()
 
+func _on_skip_button_pressed() -> void:
+	overworldManager.playerController.SkipSelectedUnitTurn()
+
 func _on_player_controller_unit_selected(unit: UnitData) -> void:
 	unitDisplayLabel.text = unit.name
 	unitDisplay.visible = true

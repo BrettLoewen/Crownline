@@ -135,6 +135,10 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="UnitDisplay/MarginContainer" unique_id=1739204518]
 layout_mode = 2
 
+[node name="SkipButton" type="Button" parent="UnitDisplay/MarginContainer/HBoxContainer" unique_id=1687464074]
+layout_mode = 2
+text = "Skip Turn"
+
 [node name="UnitNameDisplayLabel" type="RichTextLabel" parent="UnitDisplay/MarginContainer/HBoxContainer" unique_id=365144334]
 layout_mode = 2
 text = "John"
@@ -156,4 +160,5 @@ text = "Deselect"
 [connection signal="cityUpdated" from="CityControlUI" to="." method="_on_city_control_ui_city_updated"]
 [connection signal="closeClicked" from="CityControlUI" to="." method="_on_city_control_ui_close_clicked"]
 [connection signal="resumeGame" from="PauseMenu" to="." method="_on_pause_menu_resume_game"]
+[connection signal="pressed" from="UnitDisplay/MarginContainer/HBoxContainer/SkipButton" to="." method="_on_skip_button_pressed"]
 [connection signal="pressed" from="UnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="." method="_on_deselect_button_pressed"]

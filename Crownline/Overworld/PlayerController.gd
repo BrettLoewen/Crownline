@@ -18,7 +18,7 @@ func HandleTileInputEvent(coords: Vector2i, _camera: Node, _event: InputEvent, _
 	if _event.is_action_pressed("MouseSelect"):
 		if selectedUnit == null:
 			for unit: UnitData in empire.GetUnitData().values():
-				if unit.coords == coords:
+				if unit.coords == coords and unit.hasActed == false:
 					SelectUnit(unit)
 		else:
 			if not selectedUnit.hasActed:
@@ -26,14 +26,16 @@ func HandleTileInputEvent(coords: Vector2i, _camera: Node, _event: InputEvent, _
 					if walkablePath != null and walkableCurve != null:
 						selectedUnit.mapUnit.WalkCurve(walkableCurve)
 						selectedUnit.coords = coords
-						DeselectUnit()
+						walkablePath = null
+						for child: Node in walkableRoadGenerator.get_children():
+							child.queue_free()
 	elif _event is InputEventMouseMotion:
 		if selectedUnit != null:
 			if walkablePath != null:
 				walkablePath.queue_free()
 				walkablePath = null
 				walkableCurve = null
-			if not selectedUnit.hasActed:
+			if not selectedUnit.hasActed and not selectedUnit.mapUnit.isWalking:
 				# Only show a path to roads the unit can reach this turn
 				if overworldManager.roads.has(coords) and overworldManager.roads[coords].distance <= WALK_DISTANCE_PER_TURN:
 					var walkableData: Dictionary = walkableRoadGenerator.GenerateWalkablePathMesh(overworldManager.roads[coords], overworldManager.roads[selectedUnit.coords])
@@ -70,8 +72,22 @@ func SelectUnit(unit: UnitData) -> void:
 		walkableRoadGenerator.GenerateRoadMeshes(walkableRoads, false)
 
 func DeselectUnit() -> void:
+	# Don't deselect a unit that is currently walking a path
+	if selectedUnit != null and selectedUnit.mapUnit.isWalking:
+		return
 	selectedUnit = null
+	unitDeselected.emit()
+
+func UnitFinishedWalking() -> void:
+	selectedUnit.hasActed = true
+	DeselectUnit()
+
+func SkipSelectedUnitTurn() -> void:
+	# Can't skip a unit that has already acted or been skipped
+	if selectedUnit.hasActed:
+		return
 	walkablePath = null
 	for child: Node in walkableRoadGenerator.get_children():
 		child.queue_free()
-	unitDeselected.emit()
+	selectedUnit.hasActed = true
+	DeselectUnit()

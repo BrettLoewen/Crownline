@@ -1,6 +1,8 @@
 class_name MapUnit
 extends Node3D
 
+signal finishedWalking
+
 var unitData: UnitData
 
 @export var unitAnimator: UnitAnimator
@@ -25,7 +27,7 @@ func _process(delta: float) -> void:
 			progressPercent = 1.0
 			curve = null
 			unitAnimator.PlayAnimation("SwordsmanIdle", 1.0)
-			unitData.hasActed = true
+			finishedWalking.emit()
 		else:
 			progressPercent = nextLength / curveLength
 
