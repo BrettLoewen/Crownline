@@ -15,18 +15,26 @@ var cities: Dictionary[Vector2i, CityData] = {}
 var units: Dictionary[String, UnitData] = {}
 var playerEmpireId: String = ""
 
+var activeEmpireIndex: int
+var turn: int = 1
+var maxTurns: int = 300
+
 func _init() -> void:
 	instance = self
 
 # Called before the game scene is created. Will eventually load a save file,
 # for now it always rebuilds the hardcoded starting state.
 func LoadGameData() -> void:
-	mapData = null
-	empires = {}
-	cities = {}
-	units = {}
-	playerEmpireId = ""
-	GenerateV1Data()
+	# Only generate the data if the game hasn't been started yet this instance
+	if playerEmpireId == "":
+		turn = 0
+		activeEmpireIndex = 0
+		mapData = null
+		empires = {}
+		cities = {}
+		units = {}
+		playerEmpireId = ""
+		GenerateV1Data()
 
 #region Getters
 func GetMapData() -> MapData:

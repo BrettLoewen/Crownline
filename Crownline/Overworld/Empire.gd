@@ -7,7 +7,7 @@ var overworldManager: OverworldManager
 var empireId: String
 
 func _ready() -> void:
-	if empireId != null and empireId != "":
+	if empireId == "Player":
 		UpdateCommodityTurnProfits()
 
 func Setup(newEmpireId: String, newOverworldManager) -> void:
@@ -26,7 +26,6 @@ func StartTurn() -> void:
 	# Display is refreshed once below, after the amounts change
 	CalculateCommodityTurnProfits()
 
-	print("Updating Empire " + empireId + "'s commodities")
 	for commodity: CommodityData in GetCommodityData().values():
 		commodity.amount += commodity.turnProfit
 	
