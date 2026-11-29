@@ -52,7 +52,7 @@ func UpdateWalkablePath(coords: Vector2i) -> void:
 	# Only show a path to roads the unit can reach this turn
 	if not walkableRoads.has(coords) or not walkableRoads.has(selectedUnit.coords):
 		return
-	var walkableData: Dictionary = walkableRoadGenerator.GenerateWalkablePathMesh(walkableRoads[coords], walkableRoads[selectedUnit.coords])
+	var walkableData: Dictionary = walkableRoadGenerator.GenerateWalkablePathMesh(walkableRoads[coords], walkableRoads[selectedUnit.coords], overworldManager.roadGenerator.roadHandles)
 	if walkableData.has("mesh"):
 		walkablePath = walkableData["mesh"]
 		walkableCurve = walkableData["curve"]
@@ -103,7 +103,7 @@ func SelectUnit(unit: UnitData) -> void:
 
 	if not unit.hasActed:
 		BuildWalkableRoads(unit)
-		walkableRoadGenerator.GenerateRoadMeshes(walkableRoads, false)
+		walkableRoadGenerator.GenerateRoadMeshes(walkableRoads, false, overworldManager.roadGenerator.roadHandles)
 
 func BuildWalkableRoads(unit: UnitData) -> void:
 	var roads: Dictionary[Vector2i, RoadData] = overworldManager.roads

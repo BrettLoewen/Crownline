@@ -31,10 +31,13 @@ var roadHandles: Dictionary[Vector4i, Vector3] = {}
 @export var arrowLength: float = 0.5
 @export var arrowWidth: float = 0.5
 
-func GenerateRoadMeshes(data: Dictionary[Vector2i, RoadData], _includeDots: bool = true) -> void:
+# handleSource: when the data is only part of the network (like the walkable range), pass the full
+# network's roadHandles so the curves match the real roads. Otherwise tiles at the edge of the data
+# lose neighbours and get the wrong handles.
+func GenerateRoadMeshes(data: Dictionary[Vector2i, RoadData], _includeDots: bool = true, handleSource: Dictionary[Vector4i, Vector3] = {}) -> void:
 	var connectionMap: Dictionary[Vector3i, bool] = GetConnections(data)
 	var roads: Array[RoadSection] = GetRoadSections(connectionMap, data)
-	
+
 	# Every dot of the same type is an identical circle, so build each mesh once and reuse it
 	var roadDotMesh: ArrayMesh = CreateDotMesh(roadDotWidth / 2.0, roadDotDetail)
 	var intersectionDotMesh: ArrayMesh = CreateDotMesh(intersectionDotWidth / 2.0, intersectionDotDetail)
@@ -42,7 +45,11 @@ func GenerateRoadMeshes(data: Dictionary[Vector2i, RoadData], _includeDots: bool
 	roadHandles.clear()
 	var sectionIndex: int = 0
 	for road in roads:
-		var curve: Curve3D = GetCurve(road.roadVectors)
+		var curve: Curve3D
+		if handleSource.is_empty():
+			curve = GetCurve(road.roadVectors)
+		else:
+			curve = GetCurveFromHandles(road.roadCoords, handleSource, roadY)
 		SaveRoadHandles(road, curve)
 		CreateRoadSectionMesh(curve)
 		if _includeDots:
@@ -51,7 +58,10 @@ func GenerateRoadMeshes(data: Dictionary[Vector2i, RoadData], _includeDots: bool
 	if _includeDots:
 		CreateRoadIntersectionDotMeshes(data, intersectionDotMesh)
 
-func GenerateWalkablePathMesh(destination: RoadData, start: RoadData) -> Dictionary:
+# handleSource: the full network's roadHandles (see GenerateRoadMeshes). Uses this generator's own when empty.
+func GenerateWalkablePathMesh(destination: RoadData, start: RoadData, handleSource: Dictionary[Vector4i, Vector3] = {}) -> Dictionary:
+	if handleSource.is_empty():
+		handleSource = roadHandles
 	if destination == start:
 		return {}
 	var pathCoords: Array[Vector2i] = []
@@ -65,21 +75,8 @@ func GenerateWalkablePathMesh(destination: RoadData, start: RoadData) -> Diction
 	pathCoords.reverse()
 	
 	# Build the curve from the saved road handles instead of GetCurve so it matches the roads beneath it
-	var curve: Curve3D = Curve3D.new()
-	for index: int in pathCoords.size():
-		var coords: Vector2i = pathCoords[index]
-		var inHandle: Vector3 = Vector3.ZERO
-		var outHandle: Vector3 = Vector3.ZERO
-		if index > 0:
-			var prev: Vector2i = pathCoords[index - 1]
-			inHandle = roadHandles.get(Vector4i(coords.x, coords.y, prev.x, prev.y), Vector3.ZERO)
-		if index < pathCoords.size() - 1:
-			var next: Vector2i = pathCoords[index + 1]
-			outHandle = roadHandles.get(Vector4i(coords.x, coords.y, next.x, next.y), Vector3.ZERO)
-		
-		var pos: Vector3 = HexToWorldPoint(coords)
-		curve.add_point(Vector3(pos.x, walkablePathY, pos.z), inHandle, outHandle)
-	
+	var curve: Curve3D = GetCurveFromHandles(pathCoords, handleSource, walkablePathY)
+
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	
@@ -251,6 +248,26 @@ func GetCurve(road: Array[Vector3]) -> Curve3D:
 		
 		index += 1
 	
+	return curve
+
+# Rebuilds a curve along connected road tiles from saved handles, at the given height.
+# In and out handles are looked up separately, so a point that is an intersection in the saved
+# network keeps its corner even if it sits mid-section here.
+func GetCurveFromHandles(pathCoords: Array[Vector2i], handles: Dictionary[Vector4i, Vector3], y: float) -> Curve3D:
+	var curve: Curve3D = Curve3D.new()
+	for index: int in pathCoords.size():
+		var coords: Vector2i = pathCoords[index]
+		var inHandle: Vector3 = Vector3.ZERO
+		var outHandle: Vector3 = Vector3.ZERO
+		if index > 0:
+			var prev: Vector2i = pathCoords[index - 1]
+			inHandle = handles.get(Vector4i(coords.x, coords.y, prev.x, prev.y), Vector3.ZERO)
+		if index < pathCoords.size() - 1:
+			var next: Vector2i = pathCoords[index + 1]
+			outHandle = handles.get(Vector4i(coords.x, coords.y, next.x, next.y), Vector3.ZERO)
+
+		var pos: Vector3 = HexToWorldPoint(coords)
+		curve.add_point(Vector3(pos.x, y, pos.z), inHandle, outHandle)
 	return curve
 
 # Record the handles of each step along the section in both directions, so a path travelling
