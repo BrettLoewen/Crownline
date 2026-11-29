@@ -63,6 +63,9 @@ func GetConnectedRoads(road: RoadData, allRoads: Array[RoadData]) -> Array[RoadD
 	return connectedRoads
 
 func WalkCurve(newCurve: Curve3D) -> void:
+	if newCurve == null:
+		printerr("newCurve is null! Must move along curve!")
+		return
 	curve = newCurve
 	isWalking = true
 	progressPercent = 0.0

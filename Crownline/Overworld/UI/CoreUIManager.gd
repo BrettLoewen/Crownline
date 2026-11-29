@@ -11,6 +11,7 @@ signal loaded
 @export var pauseMenu: PauseMenu
 @export var unitDisplay: Control
 @export var unitDisplayLabel: RichTextLabel
+@export var unitActionSelector: UnitActionSelector
 
 @export var playerController: PlayerController
 @export var overworldManager: OverworldManager
@@ -23,6 +24,7 @@ func Setup() -> void:
 	UnpauseGame()
 	turnDisplay.Setup()
 	unitDisplay.visible = false
+	unitActionSelector.visible = false
 	
 	# Ensure the map is loaded before continuing
 	if not overworldManager.loadedMap:
@@ -88,3 +90,12 @@ func _on_player_controller_unit_selected(unit: UnitData) -> void:
 
 func _on_player_controller_unit_deselected() -> void:
 	unitDisplay.visible = false
+
+func _on_unit_action_selector_move_pressed() -> void:
+	playerController.UnitMoveAction()
+
+func _on_unit_action_selector_cancel_pressed() -> void:
+	playerController.DeselectUnit()
+
+func _on_unit_action_selector_attack_pressed() -> void:
+	playerController.UnitMoveAction()

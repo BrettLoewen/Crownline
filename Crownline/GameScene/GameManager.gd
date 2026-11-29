@@ -66,3 +66,6 @@ func EndTurn(empireId: String) -> void:
 			activeEmpireIndex = 0
 			turn += 1
 		GetActiveEmpire().StartTurn()
+
+func TriggerBattle(attackingEmpire: String, targetCoords: Vector2i) -> void:
+	print("Empire " + attackingEmpire + " is attacking " + str(targetCoords))
