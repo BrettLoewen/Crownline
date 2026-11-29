@@ -95,7 +95,7 @@ func _on_unit_action_selector_move_pressed() -> void:
 	playerController.UnitMoveAction()
 
 func _on_unit_action_selector_cancel_pressed() -> void:
-	playerController.DeselectUnit()
+	playerController.CancelTarget()
 
 func _on_unit_action_selector_attack_pressed() -> void:
 	playerController.UnitMoveAction()

@@ -74,7 +74,7 @@ func _LoadMap() -> void:
 				unitData.mapUnit = unit
 				
 				if unitData.empire == "Player":
-					unit.finishedWalking.connect(playerController.UnitFinishedWalking)
+					unit.finishedWalking.connect(playerController.UnitFinishedWalking.bind(unitData))
 	
 	loadedMap = true
 	mapLoaded.emit()
