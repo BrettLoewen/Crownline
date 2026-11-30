@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b3vr0yxiotdys"]
+
+[ext_resource type="Script" uid="uid://bpvdswmovs2jn" path="res://Battle/BattleMaps/BattleMap.gd" id="1_jroxh"]
+[ext_resource type="PackedScene" uid="uid://cpevqo4dwficn" path="res://CharacterCreator/UnitAnimator.tscn" id="2_8vtvg"]
+[ext_resource type="PackedScene" uid="uid://bvw7u5uws13x8" path="res://Packages/PolygonKnights/Models/SM_Env_Tile_Grass_01.fbx" id="3_hcppn"]
+[ext_resource type="PackedScene" uid="uid://bpytpj2wlv4vu" path="res://Packages/PolygonKnights/Models/SM_Bld_Castle_Wall_Gate_01.fbx" id="4_gpc5i"]
+[ext_resource type="PackedScene" uid="uid://nepi5ws3l8gv" path="res://Packages/PolygonKnights/Models/SM_Env_Tile_Dirt_01.fbx" id="5_jqiok"]
+[ext_resource type="PackedScene" uid="uid://dq1yor2bs0ppg" path="res://Packages/PolygonKnights/Models/SM_Env_MountainGrass_02.fbx" id="6_wqsp4"]
+[ext_resource type="PackedScene" uid="uid://bshtudul2itp0" path="res://Packages/PolygonKnights/Models/SM_Env_RockPile_03.fbx" id="7_il66c"]
+[ext_resource type="PackedScene" uid="uid://dn6gexmx45pmq" path="res://Packages/PolygonKnights/Models/SM_Env_MountainGrass_01.fbx" id="8_54vry"]
+[ext_resource type="PackedScene" uid="uid://cjffgcosrjrv5" path="res://Packages/PolygonKnights/Models/SM_Env_Cliff_02.fbx" id="9_wvtpp"]
+[ext_resource type="PackedScene" uid="uid://dd20xo3j5dfk6" path="res://Packages/PolygonKnights/Models/SM_Bld_Castle_Wall_01.fbx" id="10_ue3f3"]
+[ext_resource type="PackedScene" uid="uid://dspibljo68mg4" path="res://Packages/PolygonKnights/Models/SM_Bld_Castle_Tower_01.fbx" id="11_p2muj"]
+
+[node name="ProtoMap" type="Node3D" unique_id=440141164]
+script = ExtResource("1_jroxh")
+
+[node name="UnitAnimator" parent="." unique_id=1401109805 instance=ExtResource("2_8vtvg")]
+
+[node name="Map Visuals" type="Node3D" parent="." unique_id=72256971]
+
+[node name="SM_Env_Tile_Grass_01" parent="Map Visuals" unique_id=1710362054 instance=ExtResource("3_hcppn")]
+transform = Transform3D(10.976405, 0, 0, 0, 1, 0, 0, 0, 14.887021, -16, 0, 16)
+
+[node name="SM_Bld_Castle_Wall_Gate_01" parent="Map Visuals" unique_id=812250511 instance=ExtResource("4_gpc5i")]
+transform = Transform3D(1.1781836, 0, 0, 0, 1, 0, 0, 0, 1, -1.9500942, 0, -21.759249)
+
+[node name="SM_Bld_Castle_Wall_Gate_02" parent="Map Visuals" unique_id=1533210231 instance=ExtResource("4_gpc5i")]
+transform = Transform3D(1.1781836, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.9699513, 0, 12.704692)
+
+[node name="SM_Env_Tile_Dirt_01" parent="Map Visuals" unique_id=431154014 instance=ExtResource("5_jqiok")]
+transform = Transform3D(21.989023, 8.742278e-08, 1.336381e-06, -1.9223414e-06, 1, 0, 1.9223414e-06, 7.642742e-15, -15.286417, -28.452942, 0, 16)
+
+[node name="SM_Env_MountainGrass_02" parent="Map Visuals" unique_id=671996820 instance=ExtResource("6_wqsp4")]
+transform = Transform3D(0.66371346, 0, 0, 0, 1, 0, 0, 0, 1, -24.846926, -0.3893566, -1.3945084)
+
+[node name="SM_Env_RockPile_03" parent="Map Visuals" unique_id=563920581 instance=ExtResource("7_il66c")]
+transform = Transform3D(-1.2947572, 0, 1.1424272, 0, 2.1840978, 0, -1.0282723, 0, -1.4384961, -16.64892, 0, -18.851364)
+
+[node name="SM_Env_MountainGrass_01" parent="Map Visuals" unique_id=1952160532 instance=ExtResource("8_54vry")]
+transform = Transform3D(0.75543326, 0, 0, 0, 1, 0, 0, 0, 1, 28.902798, -0.44838047, -2.3865414)
+
+[node name="SM_Env_Cliff_02" parent="Map Visuals" unique_id=1809797695 instance=ExtResource("9_wvtpp")]
+transform = Transform3D(0.2961975, 0, 0.6717038, 0, 0.49999997, 0, -0.40282378, 0, 0.49390578, 17.041876, -1.4278398, -19.833256)
+
+[node name="SM_Bld_Castle_Wall_01" parent="Map Visuals" unique_id=679273374 instance=ExtResource("10_ue3f3")]
+transform = Transform3D(2.3114283, 0, 0.21199854, 0, 1, 0, -0.5014166, 0, 0.97727, -10.944704, 1.9073486e-06, -20.538475)
+
+[node name="SM_Bld_Castle_Wall_02" parent="Map Visuals" unique_id=599063508 instance=ExtResource("10_ue3f3")]
+transform = Transform3D(2.3468583, 0, -0.12425806, 0, 1, 0, 0.2938937, 0, 0.99224985, 7.0722923, 9.536743e-07, -21.03673)
+
+[node name="SM_Bld_Castle_Wall_03" parent="Map Visuals" unique_id=1267967415 instance=ExtResource("10_ue3f3")]
+transform = Transform3D(3.6175811, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 11.874995, 1.9073486e-06, 12.979446)
+
+[node name="SM_Bld_Castle_Wall_04" parent="Map Visuals" unique_id=35545791 instance=ExtResource("10_ue3f3")]
+transform = Transform3D(2.3651886, 0, 0, 0, 1, 0, 0, 0, 1, -12.819528, 9.536743e-07, 12.900544)
+
+[node name="SM_Bld_Castle_Tower_01" parent="Map Visuals" unique_id=1901508840 instance=ExtResource("11_p2muj")]
+transform = Transform3D(1, 0, 0, 0, 2.047584, 0, 0, 0, 1, 2.1623793, -0.18630934, 12.675634)
+
+[node name="SM_Bld_Castle_Tower_02" parent="Map Visuals" unique_id=2007348666 instance=ExtResource("11_p2muj")]
+transform = Transform3D(1, 0, 0, 0, 2.047584, 0, 0, 0, 1, -5.643919, -0.18630934, 12.675634)
