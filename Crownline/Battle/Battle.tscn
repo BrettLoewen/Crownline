@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bmb66ug8n7nx1"]
 
-[ext_resource type="Script" uid="uid://cfidotwbkyf38" path="res://Battle/Battle.gd" id="1_p5ih6"]
+[ext_resource type="Script" uid="uid://cfidotwbkyf38" path="res://Battle/BattleManager.gd" id="1_p5ih6"]
+[ext_resource type="PackedScene" uid="uid://b3vr0yxiotdys" path="res://Battle/BattleMaps/ProtoMap.tscn" id="2_aumtf"]
 
-[node name="Battle" type="Node3D" unique_id=624129525]
+[node name="BattleManager" type="Node3D" unique_id=624129525]
 script = ExtResource("1_p5ih6")
+battleMap = ExtResource("2_aumtf")

@@ -8,16 +8,20 @@ static var instance: GameManager
 @export var overworldScene: PackedScene
 var overworld: OverworldManager
 
+@export var battleScene: PackedScene
+var battleManager: BattleManager
+
 @export var empireScene: PackedScene
 @export var empireParent: Node3D
 var empires: Array[Empire]
 
+
 func _init() -> void:
 	instance = self
 
+
 func _ready() -> void:
-	overworld = overworldScene.instantiate() as OverworldManager
-	self.add_child(overworld)
+	SetupOverworld()
 	
 	for e: EmpireData in SaveDataManager.instance.empires.values():
 		var empire: Empire = empireScene.instantiate() as Empire
@@ -26,10 +30,8 @@ func _ready() -> void:
 			e.empire = empire
 			empireParent.add_child(empire)
 			empires.append(empire)
-			
-			if e.id == "Player":
-				overworld.playerController.empire = empire
 	
+	AssignPlayerControllerEmpire()
 	overworld.coreUIManager.Setup()
 	
 	if not overworld.coreUIManager.isLoaded:
@@ -44,11 +46,33 @@ func _ready() -> void:
 	
 	loaded.emit()
 
+
 func IsLoaded() -> bool:
 	return overworld != null and overworld.loadedMap and overworld.coreUIManager.isLoaded
 
+
+func SetupOverworld() -> void:
+	overworld = overworldScene.instantiate() as OverworldManager
+	self.add_child(overworld)
+	
+	if empires != null and empires.size() > 0:
+		AssignPlayerControllerEmpire()
+		overworld.coreUIManager.Setup()
+		overworld.coreUIManager.turnDisplay.DisplayActiveEmpire()
+	
+		for e: EmpireData in SaveDataManager.instance.empires.values():
+			e.empire.overworldManager = overworld
+
+
+func AssignPlayerControllerEmpire() -> void:
+	var playerEmpireId = SaveDataManager.instance.GetPlayerEmpireId()
+	var playerEmpire = SaveDataManager.instance.GetEmpire(playerEmpireId).empire
+	overworld.playerController.empire = playerEmpire
+
+
 func GetActiveEmpire() -> Empire:
 	return empires[SaveDataManager.instance.activeEmpireIndex]
+
 
 func EndTurn(empireId: String) -> void:
 	# Only the current active empire can end their turn
@@ -65,5 +89,28 @@ func EndTurn(empireId: String) -> void:
 			SaveDataManager.instance.turn += 1
 		GetActiveEmpire().StartTurn()
 
+
 func TriggerBattle(attackingEmpire: String, targetCoords: Vector2i) -> void:
-	print("Empire " + attackingEmpire + " is attacking " + str(targetCoords))
+	SceneManager.instance.loadingScreen.visible = true
+	
+	overworld.queue_free()
+	overworld = null
+	
+	battleManager = battleScene.instantiate() as BattleManager
+	self.add_child(battleManager)
+	
+	battleManager.Setup(attackingEmpire, targetCoords)
+	
+	SceneManager.instance.loadingScreen.visible = false
+
+
+func EndBattle() -> void:
+	SceneManager.instance.loadingScreen.visible = true
+	
+	battleManager.queue_free()
+	battleManager = null
+	
+	SetupOverworld()
+	
+	SceneManager.instance.loadingScreen.visible = false
+	

@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dxpxu77ouo1u0" path="res://GameScene/GameManager.gd" id="1_6iyer"]
 [ext_resource type="PackedScene" uid="uid://k3nrgvin38s7" path="res://Overworld/Overworld.tscn" id="2_282lv"]
+[ext_resource type="PackedScene" uid="uid://bmb66ug8n7nx1" path="res://Battle/Battle.tscn" id="3_83gke"]
 [ext_resource type="PackedScene" uid="uid://cj0ib66wyj5jn" path="res://GameScene/Empire.tscn" id="3_fpy1a"]
 
 [node name="Game" type="Node3D" unique_id=646699077 node_paths=PackedStringArray("empireParent")]
 script = ExtResource("1_6iyer")
 overworldScene = ExtResource("2_282lv")
+battleScene = ExtResource("3_83gke")
 empireScene = ExtResource("3_fpy1a")
 empireParent = NodePath("Empires")
 
