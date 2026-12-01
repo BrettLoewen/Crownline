@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://djjxibfa0jaib"]
+
+[ext_resource type="Script" uid="uid://tetchx504s6m" path="res://DevTools/ToolAutoloader.gd" id="1_qkxme"]
+
+[node name="ToolAutoloader" type="Node" unique_id=257804055]
+script = ExtResource("1_qkxme")

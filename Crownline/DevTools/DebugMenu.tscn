@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cloghm045uih4"]
+
+[ext_resource type="Script" uid="uid://dvwo345lnnsra" path="res://DevTools/DebugMenu.gd" id="1_y3lhx"]
+
+[node name="DebugMenu" type="Node" unique_id=1753552768]
+script = ExtResource("1_y3lhx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=255820789]
+layer = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=286744442]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=2030930507]
+layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=1713740289]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer" unique_id=1162519084]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer" unique_id=526666861]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AttackButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer" unique_id=275391517]
+layout_mode = 2
+text = "Attack"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer" unique_id=708248902]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClickMeButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2" unique_id=20120107]
+layout_mode = 2
+text = "Click Me"
+
+[node name="ToggleMenuButton" type="Button" parent="CanvasLayer" unique_id=1428870957]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Debug"
+
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer/AttackButton" to="." method="_on_attack_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2/ClickMeButton" to="." method="_on_click_me_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ToggleMenuButton" to="." method="_on_toggle_menu_button_pressed"]
