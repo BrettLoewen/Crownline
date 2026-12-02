@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bjp1bh6x0b7he"]
+
+[ext_resource type="Shader" uid="uid://dfke04sh42pjv" path="res://DevTools/DebugTilemap.gdshader" id="1_gw40h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gw40h")
+shader_parameter/fillColour = Color(0, 1, 1, 1)
+shader_parameter/outlineColour = Color(0.06469653, 0.06469653, 0.06469653, 1)
+shader_parameter/outlineCutoffInside = 0.8
+shader_parameter/outlineCutoffOutside = 0.9

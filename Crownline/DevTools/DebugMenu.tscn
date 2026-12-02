@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cloghm045uih4"]
 
 [ext_resource type="Script" uid="uid://dvwo345lnnsra" path="res://DevTools/DebugMenu.gd" id="1_y3lhx"]
+[ext_resource type="Material" uid="uid://bjp1bh6x0b7he" path="res://DevTools/DebugTilemap.tres" id="2_sowvu"]
 
 [node name="DebugMenu" type="Node" unique_id=1753552768]
 script = ExtResource("1_y3lhx")
+tilemapMeshMaterial = ExtResource("2_sowvu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=255820789]
 layer = 100
@@ -37,10 +39,6 @@ size_flags_horizontal = 3
 layout_mode = 2
 text = "Attack"
 
-[node name="RetreatButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer" unique_id=2114661989]
-layout_mode = 2
-text = "Retreat"
-
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer" unique_id=708248902]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -48,6 +46,14 @@ size_flags_horizontal = 3
 [node name="ClickMeButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2" unique_id=20120107]
 layout_mode = 2
 text = "Click Me"
+
+[node name="RetreatButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2" unique_id=2114661989]
+layout_mode = 2
+text = "Retreat"
+
+[node name="ToggleTilemapButton" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2" unique_id=1420751069]
+layout_mode = 2
+text = "Toggle Tilemap View"
 
 [node name="ToggleMenuButton" type="Button" parent="CanvasLayer" unique_id=1428870957]
 anchors_preset = 1
@@ -59,6 +65,7 @@ grow_horizontal = 0
 text = "Debug"
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer/AttackButton" to="." method="_on_attack_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer/RetreatButton" to="." method="_on_retreat_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2/ClickMeButton" to="." method="_on_click_me_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2/RetreatButton" to="." method="_on_retreat_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/PanelContainer/HSplitContainer/VBoxContainer2/ToggleTilemapButton" to="." method="_on_toggle_tilemap_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/ToggleMenuButton" to="." method="_on_toggle_menu_button_pressed"]
