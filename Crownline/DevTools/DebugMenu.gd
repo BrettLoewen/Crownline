@@ -31,41 +31,67 @@ func _on_retreat_button_pressed() -> void:
 
 func _on_toggle_tilemap_button_pressed() -> void:
 	if GameManager.instance != null and GameManager.instance.battleManager != null and GameManager.instance.battleManager.battleMap != null:
+		var battleMap: BattleMap = GameManager.instance.battleManager.battleMap
 		if tilemapMesh != null:
-			self.remove_child(tilemapMesh)
+			battleMap.remove_child(tilemapMesh)
 			tilemapMesh.queue_free()
+			tilemapMesh = null
 		else:
-			var tilemapStart: Vector3 = GameManager.instance.battleManager.battleMap.tilemapStartingPosition
-			var tileSize: Vector2 = GameManager.instance.battleManager.battleMap.tileSize
-			var indexCount: int = 0
-			var st = SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			for tile in GameManager.instance.battleManager.battleMap.tilemap.keys():
-				var tileX = tilemapStart.x + (tile.x * tileSize.x)
-				var tileZ = tilemapStart.z + (tile.y * tileSize.y)
-				
-				st.set_uv(Vector2(0, 0))
-				st.add_vertex(Vector3(tileX, 0.1, tileZ))
-				st.set_uv(Vector2(1, 0))
-				st.add_vertex(Vector3(tileX + tileSize.x, 0.1, tileZ))
-				st.set_uv(Vector2(0, 1))
-				st.add_vertex(Vector3(tileX, 0.1, tileZ + tileSize.y))
-				st.set_uv(Vector2(1, 1))
-				st.add_vertex(Vector3(tileX + tileSize.x, 0.1, tileZ + tileSize.y))
-				
-				st.add_index(indexCount)
-				st.add_index(indexCount + 1)
-				st.add_index(indexCount + 2)
-				
-				st.add_index(indexCount + 1)
-				st.add_index(indexCount + 3)
-				st.add_index(indexCount + 2)
-				
-				indexCount += 4
-			var mesh: ArrayMesh = st.commit()
-			tilemapMesh = MeshInstance3D.new()
-			tilemapMesh.mesh = mesh
-			tilemapMesh.material_override = tilemapMeshMaterial
-			self.add_child(tilemapMesh)
+			DrawDebugTilemapMesh(battleMap)
 	else:
 		print("Not in battle")
+
+
+func DrawDebugTilemapMesh(battleMap: BattleMap) -> void:
+	tilemapMesh = MeshInstance3D.new()
+	var indexCount: int = 0
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_custom_format(0, SurfaceTool.CUSTOM_R_FLOAT) # Custom value for channel 0 (pass Color, only care about r value)
+	
+	for tile in battleMap.tilemap.keys():
+		var tilePosition = battleMap.CoordsToPosition(tile)
+		var tileAvailableFormatted = Color(float(battleMap.tilemap[tile]), 0, 0, 0) # true -> 1.0, false -> 0.0
+		
+		st.set_uv(Vector2(0, 0))
+		st.set_custom(0, tileAvailableFormatted)
+		st.add_vertex(Vector3(tilePosition.x, 0.1, tilePosition.z))
+		st.set_uv(Vector2(1, 0))
+		st.set_custom(0, tileAvailableFormatted)
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.1, tilePosition.z))
+		st.set_uv(Vector2(0, 1))
+		st.set_custom(0, tileAvailableFormatted)
+		st.add_vertex(Vector3(tilePosition.x, 0.1, tilePosition.z + battleMap.tileSize.y))
+		st.set_uv(Vector2(1, 1))
+		st.set_custom(0, tileAvailableFormatted)
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.1, tilePosition.z + battleMap.tileSize.y))
+		
+		st.add_index(indexCount)
+		st.add_index(indexCount + 1)
+		st.add_index(indexCount + 2)
+		
+		st.add_index(indexCount + 1)
+		st.add_index(indexCount + 3)
+		st.add_index(indexCount + 2)
+		
+		indexCount += 4
+		
+		var label: Label3D = Label3D.new()
+		tilemapMesh.add_child(label)
+		label.text = "{0},{1}".format([tile.x, tile.y])
+		var labelPosition: Vector3 = Vector3(0,0,0)
+		labelPosition.x = tilePosition.x + (battleMap.tileSize.x / 2.0)
+		labelPosition.z = tilePosition.z + (battleMap.tileSize.y / 2.0)
+		labelPosition.y = 0.1
+		label.position = labelPosition
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.font_size = 32
+		label.pixel_size = 0.016
+		label.outline_size = 18
+		
+	st.generate_normals()
+	var mesh: ArrayMesh = st.commit()
+	tilemapMesh.mesh = mesh
+	tilemapMesh.material_override = tilemapMeshMaterial
+	battleMap.add_child(tilemapMesh)	# Child of BattleMap so it is freed when returning to the overworld

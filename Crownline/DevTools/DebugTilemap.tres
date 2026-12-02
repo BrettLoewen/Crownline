@@ -5,7 +5,8 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_gw40h")
-shader_parameter/fillColour = Color(0, 1, 1, 1)
+shader_parameter/fillWalkableColour = Color(0, 1, 1, 1)
+shader_parameter/fillBlockedColour = Color(1, 0, 0, 1)
 shader_parameter/outlineColour = Color(0.06469653, 0.06469653, 0.06469653, 1)
 shader_parameter/outlineCutoffInside = 0.8
 shader_parameter/outlineCutoffOutside = 0.9
