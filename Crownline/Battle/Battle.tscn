@@ -3,12 +3,18 @@
 [ext_resource type="Script" uid="uid://cfidotwbkyf38" path="res://Battle/BattleManager.gd" id="1_p5ih6"]
 [ext_resource type="PackedScene" uid="uid://b3vr0yxiotdys" path="res://Battle/BattleMaps/ProtoMap.tscn" id="2_aumtf"]
 [ext_resource type="PackedScene" uid="uid://weysvw5etc15" path="res://Overworld/CameraController.tscn" id="3_ut43r"]
+[ext_resource type="Script" uid="uid://cvn3jlrsg1lep" path="res://Battle/PlayerCommander.gd" id="4_dme4p"]
 
-[node name="BattleManager" type="Node3D" unique_id=624129525]
+[node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("playerCommander")]
 script = ExtResource("1_p5ih6")
 battleMapScene = ExtResource("2_aumtf")
+playerCommander = NodePath("PlayerCommander")
 
 [node name="CameraController" parent="." unique_id=825045141 instance=ExtResource("3_ut43r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 cameraSpeed = 20.0
 cameraDistance = 30.0
+
+[node name="PlayerCommander" type="Node3D" parent="." unique_id=1758571418 node_paths=PackedStringArray("battleManager")]
+script = ExtResource("4_dme4p")
+battleManager = NodePath("..")

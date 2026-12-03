@@ -5,6 +5,8 @@ extends Node3D
 @export var battleMapScene: PackedScene
 var battleMap: BattleMap
 
+@export var playerCommander: PlayerCommander
+
 func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	print("Empire " + attackingEmpire + " is attacking " + str(targetCoords))
 	
@@ -12,6 +14,15 @@ func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	if battleMap != null:
 		self.add_child(battleMap)
 		battleMap.Setup()
+	
+	# Setup the collider that will detect the player's mouse along the tilemap
+	# The WorldBoundaryShape3D is infinite, so the PlayerCommander handles the filtering via the tilemap
+	var collisionShape = CollisionShape3D.new()
+	collisionShape.shape = WorldBoundaryShape3D.new()
+	var staticBody = StaticBody3D.new()
+	playerCommander.add_child(staticBody)
+	staticBody.add_child(collisionShape)
+	staticBody.input_event.connect(playerCommander.HandleMouseMeshInput)
 
 func EndBattle() -> void:
 	GameManager.instance.EndBattle()

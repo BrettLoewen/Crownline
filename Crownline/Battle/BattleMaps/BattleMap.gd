@@ -6,6 +6,8 @@ var tilemap: Dictionary[Vector2i, bool] = {}
 
 var tilemapStartingPosition: Vector3 = Vector3(-21, 0, -21)
 var tileSize: Vector2 = Vector2(2.0, 2.0)
+var tilemapSizeX: int = 20
+var tilemapSizeZ: int = 25
 
 
 func Setup() -> void:
@@ -13,11 +15,8 @@ func Setup() -> void:
 
 
 func GenerateTilemapV1() -> void:
-	var mapSizeX = 20
-	var mapSizeZ = 25
-	
-	for x in mapSizeX:
-		for z in mapSizeZ:
+	for x in tilemapSizeX:
+		for z in tilemapSizeZ:
 			# Wall but not gate
 			if (z == 12 or z == 13) and x != 10:
 				tilemap[Vector2i(x, z)] = false
@@ -109,3 +108,9 @@ func CoordsToPosition(coords: Vector2i) -> Vector3:
 	var tileX = tilemapStartingPosition.x + (coords.x * tileSize.x)
 	var tileZ = tilemapStartingPosition.z + (coords.y * tileSize.y)
 	return Vector3(tileX, 0, tileZ)
+
+
+func PositionToCoords(pos: Vector3) -> Vector2i:
+	var tileX: int = floor((pos.x - tilemapStartingPosition.x) / tileSize.x)
+	var tileY: int = floor((pos.z - tilemapStartingPosition.z) / tileSize.y)
+	return Vector2i(tileX, tileY)
