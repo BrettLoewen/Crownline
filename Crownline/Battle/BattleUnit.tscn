@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cp5a7efblnw20"]
+
+[ext_resource type="Script" uid="uid://il505ualc0dm" path="res://Battle/BattleUnit.gd" id="1_k6io3"]
+[ext_resource type="PackedScene" uid="uid://cpevqo4dwficn" path="res://CharacterCreator/UnitAnimator.tscn" id="2_uky8i"]
+
+[node name="BattleUnit" type="Node3D" unique_id=690694592 node_paths=PackedStringArray("unitAnimator")]
+script = ExtResource("1_k6io3")
+unitAnimator = NodePath("UnitAnimator")
+
+[node name="UnitAnimator" parent="." unique_id=1401109805 instance=ExtResource("2_uky8i")]

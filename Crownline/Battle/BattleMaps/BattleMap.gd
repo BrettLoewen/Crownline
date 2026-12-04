@@ -105,10 +105,16 @@ func GenerateTilemapV1() -> void:
 
 
 func CoordsToPosition(coords: Vector2i) -> Vector3:
-	var tileX = tilemapStartingPosition.x + (coords.x * tileSize.x)
-	var tileZ = tilemapStartingPosition.z + (coords.y * tileSize.y)
+	var tileX: float = tilemapStartingPosition.x + (coords.x * tileSize.x)
+	var tileZ: float = tilemapStartingPosition.z + (coords.y * tileSize.y)
 	return Vector3(tileX, 0, tileZ)
 
+
+func CoordsToPositionCenter(coords: Vector2i) -> Vector3:
+	var cornerCoords: Vector3 = CoordsToPosition(coords)
+	cornerCoords.x += tileSize.x / 2.0
+	cornerCoords.z += tileSize.y / 2.0
+	return cornerCoords
 
 func PositionToCoords(pos: Vector3) -> Vector2i:
 	var tileX: int = floor((pos.x - tilemapStartingPosition.x) / tileSize.x)

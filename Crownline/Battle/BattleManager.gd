@@ -5,6 +5,9 @@ extends Node3D
 @export var battleMapScene: PackedScene
 var battleMap: BattleMap
 
+@export var unitParent: Node3D
+@export var battleUnitScene: PackedScene
+
 @export var playerCommander: PlayerCommander
 
 func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
@@ -23,6 +26,14 @@ func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	playerCommander.add_child(staticBody)
 	staticBody.add_child(collisionShape)
 	staticBody.input_event.connect(playerCommander.HandleMouseMeshInput)
+	
+	playerCommander.empire = GameManager.instance.GetActiveEmpire()
+	
+	var unit = SaveDataManager.instance.units.values()[0]
+	var battleUnit = battleUnitScene.instantiate()
+	battleUnit.Setup(unit.appearanceData)
+	battleUnit.position = battleMap.CoordsToPositionCenter(unit.battleCoords)
+	unitParent.add_child(battleUnit)
 
 func EndBattle() -> void:
 	GameManager.instance.EndBattle()
