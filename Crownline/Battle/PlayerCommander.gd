@@ -13,6 +13,7 @@ var state: ControllerState = ControllerState.NothingSelected
 
 var empire: Empire
 @export var battleManager: BattleManager
+@export var tileVisuals: BattleTileVisuals
 
 var selectedUnit: UnitData
 
@@ -34,8 +35,8 @@ func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Ve
 				ChooseTarget(mouseTileCoords)
 			# TargetChosen: the action selector has to be used or cancelled first
 			# Walking: wait for the unit to arrive
-	#elif _event is InputEventMouseMotion:
-		
+	elif _event is InputEventMouseMotion:
+		tileVisuals.ShowHover(mouseTileCoords)
 
 
 func SelectUnit(unit: UnitData) -> void:

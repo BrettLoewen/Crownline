@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://cp5a7efblnw20" path="res://Battle/BattleUnit.tscn" id="3_arymd"]
 [ext_resource type="PackedScene" uid="uid://weysvw5etc15" path="res://Overworld/CameraController.tscn" id="3_ut43r"]
 [ext_resource type="Script" uid="uid://cvn3jlrsg1lep" path="res://Battle/PlayerCommander.gd" id="4_dme4p"]
+[ext_resource type="Script" uid="uid://f44l8w3bb30d" path="res://Battle/TileVisuals/BattleTileVisuals.gd" id="6_h1stm"]
+[ext_resource type="Material" uid="uid://bixtft5vmchyo" path="res://Battle/TileVisuals/HoverMaterial.tres" id="7_k8abi"]
+[ext_resource type="Material" uid="uid://bwoj564vbrelf" path="res://Battle/TileVisuals/HoverMaterialHidden.tres" id="8_o6f3u"]
 
 [node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander")]
 script = ExtResource("1_p5ih6")
@@ -18,8 +21,15 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 cameraSpeed = 20.0
 cameraDistance = 30.0
 
-[node name="PlayerCommander" type="Node3D" parent="." unique_id=1758571418 node_paths=PackedStringArray("battleManager")]
+[node name="PlayerCommander" type="Node3D" parent="." unique_id=1758571418 node_paths=PackedStringArray("battleManager", "tileVisuals")]
 script = ExtResource("4_dme4p")
 battleManager = NodePath("..")
+tileVisuals = NodePath("TileVisuals")
+
+[node name="TileVisuals" type="Node3D" parent="PlayerCommander" unique_id=2034595496 node_paths=PackedStringArray("battleManager")]
+script = ExtResource("6_h1stm")
+battleManager = NodePath("../..")
+hoverMeshMaterial = ExtResource("7_k8abi")
+hiddenMeshMaterial = ExtResource("8_o6f3u")
 
 [node name="Units" type="Node3D" parent="." unique_id=1826007964]

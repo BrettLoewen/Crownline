@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bwoj564vbrelf"]
+
+[resource]
+depth_test = 1
+shading_mode = 0
+albedo_color = Color(0.5641005, 0.4448615, 0, 1)
