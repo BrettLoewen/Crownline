@@ -31,7 +31,9 @@ func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	
 	var unit = SaveDataManager.instance.units.values()[0]
 	var battleUnit = battleUnitScene.instantiate()
+	battleUnit.unitData = unit
 	battleUnit.Setup(unit.appearanceData)
+	unit.battleUnit = battleUnit
 	battleUnit.position = battleMap.CoordsToPositionCenter(unit.battleCoords)
 	unitParent.add_child(battleUnit)
 

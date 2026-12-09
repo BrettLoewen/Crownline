@@ -51,7 +51,8 @@ func DrawDebugTilemapMesh(battleMap: BattleMap) -> void:
 	
 	for tile in battleMap.tilemap.keys():
 		var tilePosition = battleMap.CoordsToPosition(tile)
-		var tileAvailableFormatted = Color(float(battleMap.tilemap[tile]), 0, 0, 0) # true -> 1.0, false -> 0.0
+		var isAccessible: bool = battleMap.tilemap[tile].terrainType == BattleTileData.BATTLE_TILE_TERRAIN_TYPE.WALKABLE
+		var tileAvailableFormatted = Color(float(isAccessible), 0, 0, 0) # true -> 1.0, false -> 0.0
 		
 		st.set_uv(Vector2(0, 0))
 		st.set_custom(0, tileAvailableFormatted)

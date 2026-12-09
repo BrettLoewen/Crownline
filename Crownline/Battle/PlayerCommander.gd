@@ -16,6 +16,11 @@ var empire: Empire
 @export var tileVisuals: BattleTileVisuals
 
 var selectedUnit: UnitData
+var walkableTiles: Array[BattleTileData]
+
+
+func _ready() -> void:
+	walkableTiles = []
 
 
 func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -43,6 +48,8 @@ func SelectUnit(unit: UnitData) -> void:
 	print("Clicked unit: " + unit.name)
 	selectedUnit = unit
 	state = ControllerState.UnitSelected
+	walkableTiles = selectedUnit.battleUnit.CalculateWalkableTiles(battleManager.battleMap)
+	tileVisuals.ShowWalkableTiles(walkableTiles)
 
 
 func ChooseTarget(coords: Vector2i) -> void:

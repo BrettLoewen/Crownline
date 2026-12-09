@@ -7,6 +7,9 @@ var playerHoverMesh: MeshInstance3D = null
 @export var hoverMeshMaterial: Material
 @export var hiddenMeshMaterial: Material
 
+var walkableTilesMesh: MeshInstance3D
+@export var walkableTilesMeshMaterial: Material
+
 
 func CreateHoverMesh() -> void:
 	var st = SurfaceTool.new()
@@ -71,3 +74,41 @@ func ShowHover(coords: Vector2i) -> void:
 		CreateHoverMesh()
 	
 	playerHoverMesh.position = battleManager.battleMap.CoordsToPosition(coords)
+
+
+func ShowWalkableTiles(walkableTiles: Array[BattleTileData]) -> void:
+	var battleMap: BattleMap = battleManager.battleMap
+	
+	walkableTilesMesh = MeshInstance3D.new()
+	var indexCount: int = 0
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	
+	for tile: BattleTileData in walkableTiles:
+		var coords: Vector2i = tile.coords
+		var tilePosition = battleMap.CoordsToPosition(coords)
+		
+		st.set_uv(Vector2(0, 0))
+		st.add_vertex(Vector3(tilePosition.x, 0.05, tilePosition.z))
+		st.set_uv(Vector2(1, 0))
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.05, tilePosition.z))
+		st.set_uv(Vector2(0, 1))
+		st.add_vertex(Vector3(tilePosition.x, 0.05, tilePosition.z + battleMap.tileSize.y))
+		st.set_uv(Vector2(1, 1))
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.05, tilePosition.z + battleMap.tileSize.y))
+		
+		st.add_index(indexCount)
+		st.add_index(indexCount + 1)
+		st.add_index(indexCount + 2)
+		
+		st.add_index(indexCount + 1)
+		st.add_index(indexCount + 3)
+		st.add_index(indexCount + 2)
+		
+		indexCount += 4
+		
+	st.generate_normals()
+	var mesh: ArrayMesh = st.commit()
+	walkableTilesMesh.mesh = mesh
+	walkableTilesMesh.material_override = walkableTilesMeshMaterial
+	self.add_child(walkableTilesMesh)

@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://f44l8w3bb30d" path="res://Battle/TileVisuals/BattleTileVisuals.gd" id="6_h1stm"]
 [ext_resource type="Material" uid="uid://bixtft5vmchyo" path="res://Battle/TileVisuals/HoverMaterial.tres" id="7_k8abi"]
 [ext_resource type="Material" uid="uid://bwoj564vbrelf" path="res://Battle/TileVisuals/HoverMaterialHidden.tres" id="8_o6f3u"]
+[ext_resource type="Material" uid="uid://cte5jpt7il6l7" path="res://Battle/TileVisuals/WalkableTilesMaterial.tres" id="9_om3gc"]
 
 [node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander")]
 script = ExtResource("1_p5ih6")
@@ -31,5 +32,6 @@ script = ExtResource("6_h1stm")
 battleManager = NodePath("../..")
 hoverMeshMaterial = ExtResource("7_k8abi")
 hiddenMeshMaterial = ExtResource("8_o6f3u")
+walkableTilesMeshMaterial = ExtResource("9_om3gc")
 
 [node name="Units" type="Node3D" parent="." unique_id=1826007964]

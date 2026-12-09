@@ -8,7 +8,12 @@ var mapUnit: MapUnit
 var coords: Vector2i
 var hasActed: bool
 
+var battleUnit: BattleUnit
 var battleCoords: Vector2i
 var battleHasActed: bool
 
 var appearanceData: Array[String]
+
+
+func GetBattleMovementDistance() -> float:
+	return 5.0
