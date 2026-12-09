@@ -14,6 +14,7 @@
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="12_theme"]
 [ext_resource type="Script" uid="uid://b7bpeixlfmxph" path="res://Battle/UI/BattleUIManager.gd" id="13_bui"]
 [ext_resource type="PackedScene" uid="uid://bjvkp3naoqtf0" path="res://SharedUI/UnitActionSelector.tscn" id="14_selec"]
+[ext_resource type="PackedScene" uid="uid://dji5aemmfnrp3" path="res://Battle/UI/BattlePauseMenu.tscn" id="15_pause"]
 
 [node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander", "battleUI")]
 script = ExtResource("1_p5ih6")
@@ -47,7 +48,7 @@ pathOutlineMaterial = ExtResource("11_poutl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1310592215]
 
-[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "battleManager", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel", "turnLabel", "nextTurnButton")]
+[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "battleManager", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel", "turnLabel", "nextTurnButton", "unitsLeftContainer", "pauseMenu")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,6 +65,8 @@ selectedUnitDisplay = NodePath("SelectedUnitDisplay")
 selectedUnitLabel = NodePath("SelectedUnitDisplay/MarginContainer/HBoxContainer/SelectedUnitLabel")
 turnLabel = NodePath("TurnDisplay/MarginContainer/VBoxContainer/TurnLabel")
 nextTurnButton = NodePath("TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton")
+unitsLeftContainer = NodePath("UnitsLeftDisplay/MarginContainer/UnitsLeftContainer")
+pauseMenu = NodePath("PauseMenu")
 
 [node name="SelectedUnitDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1499283606]
 visible = false
@@ -134,6 +137,27 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Next Turn"
 
+[node name="UnitsLeftDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1593038467]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleUI/UnitsLeftDisplay" unique_id=307815862]
+layout_mode = 2
+
+[node name="UnitsLeftContainer" type="HBoxContainer" parent="CanvasLayer/BattleUI/UnitsLeftDisplay/MarginContainer" unique_id=1882460217]
+layout_mode = 2
+
+[node name="PauseMenu" parent="CanvasLayer/BattleUI" unique_id=999653066 instance=ExtResource("15_pause")]
+visible = false
+layout_mode = 1
+
+[connection signal="resumeGame" from="CanvasLayer/BattleUI/PauseMenu" to="CanvasLayer/BattleUI" method="_on_pause_menu_resume_game"]
 [connection signal="pressed" from="CanvasLayer/BattleUI/TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton" to="CanvasLayer/BattleUI" method="_on_next_turn_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="CanvasLayer/BattleUI" method="_on_deselect_button_pressed"]
 [connection signal="movePressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_move_pressed"]

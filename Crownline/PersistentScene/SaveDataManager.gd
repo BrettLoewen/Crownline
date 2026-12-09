@@ -19,7 +19,11 @@ var activeEmpireIndex: int
 var turn: int = 1
 var maxTurns: int = 300
 
-# Battles count their turns separately from the overworld
+# When true, the game is in the middle of a battle, so loading the game goes straight back to it
+var inBattle: bool = false
+var battleAttackingEmpire: String = ""
+var battleTargetCoords: Vector2i
+# Battles count their turns separately from the overworld. 0 means the battle hasn't started yet.
 var battleTurn: int = 0
 var battleActiveEmpireIndex: int = 0
 
@@ -33,6 +37,8 @@ func LoadGameData() -> void:
 	if playerEmpireId == "":
 		turn = 0
 		activeEmpireIndex = 0
+		inBattle = false
+		battleAttackingEmpire = ""
 		battleTurn = 0
 		battleActiveEmpireIndex = 0
 		mapData = null

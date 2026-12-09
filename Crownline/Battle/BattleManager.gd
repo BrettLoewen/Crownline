@@ -38,21 +38,31 @@ func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	playerCommander.empire = saveData.GetEmpire(saveData.GetPlayerEmpireId()).empire
 	battleUI.Setup()
 
-	SpawnUnits(attackingEmpire)
+	# A battle that has already started (left via the main menu) picks up where it left off
+	var isNewBattle: bool = saveData.battleTurn == 0
+	if isNewBattle:
+		SpawnNewUnits(attackingEmpire)
+	else:
+		SpawnSavedUnits()
 
 	# Empires take their turns in the same order as in the overworld
 	for empireId: String in saveData.GetEmpires().keys():
 		if not GetBattleUnitsForEmpire(empireId).is_empty():
 			battleEmpireIds.append(empireId)
 
-	saveData.battleTurn = 1
-	saveData.battleActiveEmpireIndex = 0
-	StartBattleTurn()
+	battleUI.UpdateUnitsLeftDisplay()
+
+	if isNewBattle:
+		saveData.battleTurn = 1
+		saveData.battleActiveEmpireIndex = 0
+		StartBattleTurn()
+	else:
+		battleUI.UpdateTurnDisplay()
 
 
 #region Units
 # For now every unit fights. The attackers start on the attacker spawn points, everyone else defends.
-func SpawnUnits(attackingEmpire: String) -> void:
+func SpawnNewUnits(attackingEmpire: String) -> void:
 	var attackerSpawnIndex: int = 0
 	var defenderSpawnIndex: int = 0
 
@@ -74,6 +84,12 @@ func SpawnUnits(attackingEmpire: String) -> void:
 
 		unit.battleCoords = spawnPoints[spawnIndex]
 		unit.battleHasActed = false
+		SpawnUnit(unit)
+
+
+# Puts every unit back where it was saved
+func SpawnSavedUnits() -> void:
+	for unit: UnitData in SaveDataManager.instance.GetUnits().values():
 		SpawnUnit(unit)
 
 

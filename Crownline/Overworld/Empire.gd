@@ -6,10 +6,6 @@ extends Node3D
 var overworldManager: OverworldManager
 var empireId: String
 
-func _ready() -> void:
-	if empireId == "Player":
-		UpdateCommodityTurnProfits()
-
 func Setup(newEmpireId: String, newOverworldManager) -> void:
 	empireId = newEmpireId
 	overworldManager = newOverworldManager
