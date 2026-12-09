@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bjvkp3naoqtf0"]
+
+[ext_resource type="Script" uid="uid://cov55kovrh58e" path="res://SharedUI/UnitActionSelector.gd" id="1_selector"]
+
+[node name="UnitActionSelector" type="PanelContainer" unique_id=1654803934 node_paths=PackedStringArray("moveButton", "waitButton", "attackButton", "cancelButton")]
+script = ExtResource("1_selector")
+moveButton = NodePath("MarginContainer/VBoxContainer/MoveButton")
+waitButton = NodePath("MarginContainer/VBoxContainer/WaitButton")
+attackButton = NodePath("MarginContainer/VBoxContainer/AttackButton")
+cancelButton = NodePath("MarginContainer/VBoxContainer/CancelButton")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1749762480]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2038661367]
+layout_mode = 2
+
+[node name="MoveButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=608483926]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Move"
+
+[node name="WaitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1873401552]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Wait"
+
+[node name="AttackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2136550424]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Attack"
+
+[node name="CancelButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=827156717]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MoveButton" to="." method="_on_move_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/WaitButton" to="." method="_on_wait_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/AttackButton" to="." method="_on_attack_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

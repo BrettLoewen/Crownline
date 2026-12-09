@@ -1,6 +1,10 @@
 class_name BattleTileVisuals
 extends Node3D
 
+const WALKABLE_TILES_HEIGHT: float = 0.05
+const PATH_OUTLINE_HEIGHT: float = 0.1
+const PATH_FILL_HEIGHT: float = 0.12
+
 @export var battleManager: BattleManager
 
 var playerHoverMesh: MeshInstance3D = null
@@ -10,18 +14,28 @@ var playerHoverMesh: MeshInstance3D = null
 var walkableTilesMesh: MeshInstance3D
 @export var walkableTilesMeshMaterial: Material
 
+var pathMesh: MeshInstance3D
+@export var pathFillMaterial: Material
+@export var pathOutlineMaterial: Material
+@export var pathWidth: float = 0.5
+@export var pathOutlineWidth: float = 0.08
+@export var arrowWidth: float = 1.2
+@export var arrowLength: float = 0.9
+# How far past the destination tile's center the arrow's tip sits
+@export var arrowTipOffset: float = 0.3
+
 
 func CreateHoverMesh() -> void:
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	
+
 	#var cornerPos: Vector3 = battleManager.battleMap.CoordsToPosition(coords)
 	#var farCornerPos: Vector3 = Vector3(cornerPos.x + battleManager.battleMap.tileSize.x, 0.0, cornerPos.z + battleManager.battleMap.tileSize.y)
-	
+
 	var cornerPos: Vector3 = Vector3.ZERO
 	var farCornerPos: Vector3 = Vector3(battleManager.battleMap.tileSize.x, 0.0, battleManager.battleMap.tileSize.y)
 	var test: float = 0.5
-	
+
 	st.set_uv(Vector2(0, 0))
 	st.add_vertex(Vector3(cornerPos.x, 0.2, cornerPos.z))
 	st.add_vertex(Vector3(cornerPos.x + test, 0.2, cornerPos.z))
@@ -47,15 +61,15 @@ func CreateHoverMesh() -> void:
 	st.add_index(9)
 	st.add_index(10)
 	st.add_index(11)
-	
+
 	st.generate_normals()
 	var mesh: ArrayMesh = st.commit()
-	
+
 	playerHoverMesh = MeshInstance3D.new()
 	playerHoverMesh.mesh = mesh
 	playerHoverMesh.material_override = hoverMeshMaterial
 	self.add_child(playerHoverMesh)
-	
+
 	var hiddenMesh: MeshInstance3D = MeshInstance3D.new()
 	hiddenMesh.mesh = mesh
 	hiddenMesh.material_override = hiddenMeshMaterial
@@ -72,43 +86,150 @@ func DeleteHoverMesh() -> void:
 func ShowHover(coords: Vector2i) -> void:
 	if playerHoverMesh == null:
 		CreateHoverMesh()
-	
+
 	playerHoverMesh.position = battleManager.battleMap.CoordsToPosition(coords)
 
 
-func ShowWalkableTiles(walkableTiles: Array[BattleTileData]) -> void:
+#region Tile meshes
+func ShowWalkableTiles(walkableTiles: Array[Vector2i]) -> void:
+	ClearWalkableTiles()
+	walkableTilesMesh = CreateTilesMesh(walkableTiles, WALKABLE_TILES_HEIGHT, walkableTilesMeshMaterial)
+
+
+func ClearWalkableTiles() -> void:
+	walkableTilesMesh = FreeMesh(walkableTilesMesh)
+
+
+# Builds one mesh with a square for every tile, all at the given height
+func CreateTilesMesh(tiles: Array[Vector2i], height: float, material: Material) -> MeshInstance3D:
 	var battleMap: BattleMap = battleManager.battleMap
-	
-	walkableTilesMesh = MeshInstance3D.new()
+
+	var tilesMesh: MeshInstance3D = MeshInstance3D.new()
 	var indexCount: int = 0
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	
-	for tile: BattleTileData in walkableTiles:
-		var coords: Vector2i = tile.coords
+
+	for coords: Vector2i in tiles:
 		var tilePosition = battleMap.CoordsToPosition(coords)
-		
+
 		st.set_uv(Vector2(0, 0))
-		st.add_vertex(Vector3(tilePosition.x, 0.05, tilePosition.z))
+		st.add_vertex(Vector3(tilePosition.x, height, tilePosition.z))
 		st.set_uv(Vector2(1, 0))
-		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.05, tilePosition.z))
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, height, tilePosition.z))
 		st.set_uv(Vector2(0, 1))
-		st.add_vertex(Vector3(tilePosition.x, 0.05, tilePosition.z + battleMap.tileSize.y))
+		st.add_vertex(Vector3(tilePosition.x, height, tilePosition.z + battleMap.tileSize.y))
 		st.set_uv(Vector2(1, 1))
-		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.05, tilePosition.z + battleMap.tileSize.y))
-		
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, height, tilePosition.z + battleMap.tileSize.y))
+
 		st.add_index(indexCount)
 		st.add_index(indexCount + 1)
 		st.add_index(indexCount + 2)
-		
+
 		st.add_index(indexCount + 1)
 		st.add_index(indexCount + 3)
 		st.add_index(indexCount + 2)
-		
+
 		indexCount += 4
-		
-	st.generate_normals()
-	var mesh: ArrayMesh = st.commit()
-	walkableTilesMesh.mesh = mesh
-	walkableTilesMesh.material_override = walkableTilesMeshMaterial
-	self.add_child(walkableTilesMesh)
+
+	# A mesh with no vertices can't be committed, so leave it empty instead
+	if indexCount > 0:
+		st.generate_normals()
+		tilesMesh.mesh = st.commit()
+	tilesMesh.material_override = material
+	self.add_child(tilesMesh)
+	return tilesMesh
+
+
+# Frees the mesh if it exists. Always returns null so it can clear the variable holding it in one line.
+func FreeMesh(mesh: MeshInstance3D) -> MeshInstance3D:
+	if is_instance_valid(mesh):
+		mesh.queue_free()
+	return null
+#endregion
+
+
+#region Path
+# Draws straight lines through the given points with sharp corners, ending in an arrow.
+# The first point is where the unit starts, the last point is the center of the tile it will end on.
+func ShowPath(points: Array[Vector3]) -> void:
+	ClearPath()
+	if points.size() < 2:
+		return
+
+	# Two surfaces: a wide dark outline, with a narrower light fill drawn on top of it
+	var mesh: ArrayMesh = ArrayMesh.new()
+	AddPathSurface(mesh, points, pathWidth, 0.0, PATH_OUTLINE_HEIGHT, pathOutlineMaterial)
+	AddPathSurface(mesh, points, pathWidth - (2.0 * pathOutlineWidth), pathOutlineWidth, PATH_FILL_HEIGHT, pathFillMaterial)
+
+	pathMesh = MeshInstance3D.new()
+	pathMesh.mesh = mesh
+	self.add_child(pathMesh)
+
+
+func ClearPath() -> void:
+	pathMesh = FreeMesh(pathMesh)
+
+
+# inset is how far the arrow's edges get pulled in, so the fill's arrow sits inside the outline's arrow
+func AddPathSurface(mesh: ArrayMesh, points: Array[Vector3], width: float, inset: float, height: float, material: Material) -> void:
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	var lastIndex: int = points.size() - 1
+	var finalDirection: Vector3 = (points[lastIndex] - points[lastIndex - 1]).normalized()
+	var arrowTip: Vector3 = points[lastIndex] + (finalDirection * arrowTipOffset)
+	var arrowBase: Vector3 = arrowTip - (finalDirection * arrowLength)
+
+	for index: int in lastIndex:
+		var direction: Vector3 = (points[index + 1] - points[index]).normalized()
+		# Stretch every line by half its width at both ends. Where two lines meet they overlap
+		# into a square, which gives the path its sharp corners.
+		var start: Vector3 = points[index] - (direction * width / 2.0)
+		var end: Vector3 = points[index + 1] + (direction * width / 2.0)
+		# The last line stops at the arrow instead (overlapping slightly so there is no gap)
+		if index == lastIndex - 1:
+			end = arrowBase + (direction * (inset + 0.01))
+		AddLine(st, start, end, width, height)
+
+	AddArrowHead(st, arrowBase, arrowTip, inset, height)
+
+	st.commit(mesh)
+	mesh.surface_set_material(mesh.get_surface_count() - 1, material)
+
+
+func AddLine(st: SurfaceTool, start: Vector3, end: Vector3, width: float, height: float) -> void:
+	var direction: Vector3 = (end - start).normalized()
+	var side: Vector3 = direction.cross(Vector3.UP).normalized() * (width / 2.0)
+	start.y = height
+	end.y = height
+
+	AddTriangle(st, start - side, start + side, end + side)
+	AddTriangle(st, end + side, end - side, start - side)
+
+
+func AddArrowHead(st: SurfaceTool, base: Vector3, tip: Vector3, inset: float, height: float) -> void:
+	var forward: Vector3 = (tip - base).normalized()
+	var side: Vector3 = forward.cross(Vector3.UP).normalized() * (arrowWidth / 2.0)
+	var wingA: Vector3 = base + side
+	var wingB: Vector3 = base - side
+
+	# Shrinking a triangle towards its incenter moves every edge inwards by the same distance,
+	# so scale it down until the edges have moved in by the inset
+	var sideLength: float = Vector2(arrowWidth / 2.0, arrowLength).length()
+	var inradius: float = (arrowWidth * arrowLength) / (arrowWidth + (2.0 * sideLength))
+	var incenter: Vector3 = base + (forward * inradius)
+	var shrink: float = max(inradius - inset, 0.0) / inradius
+
+	var points: Array[Vector3] = [wingA, tip, wingB]
+	for index: int in points.size():
+		points[index] = incenter + ((points[index] - incenter) * shrink)
+		points[index].y = height
+
+	AddTriangle(st, points[0], points[1], points[2])
+
+
+func AddTriangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)
+#endregion

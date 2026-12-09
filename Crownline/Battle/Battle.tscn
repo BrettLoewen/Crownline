@@ -9,23 +9,30 @@
 [ext_resource type="Material" uid="uid://bixtft5vmchyo" path="res://Battle/TileVisuals/HoverMaterial.tres" id="7_k8abi"]
 [ext_resource type="Material" uid="uid://bwoj564vbrelf" path="res://Battle/TileVisuals/HoverMaterialHidden.tres" id="8_o6f3u"]
 [ext_resource type="Material" uid="uid://cte5jpt7il6l7" path="res://Battle/TileVisuals/WalkableTilesMaterial.tres" id="9_om3gc"]
+[ext_resource type="Material" uid="uid://blfqd62b5qsue" path="res://Battle/TileVisuals/PathFillMaterial.tres" id="10_pfill"]
+[ext_resource type="Material" uid="uid://dtcp3f0nrfpx0" path="res://Battle/TileVisuals/PathOutlineMaterial.tres" id="11_poutl"]
+[ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="12_theme"]
+[ext_resource type="Script" uid="uid://b7bpeixlfmxph" path="res://Battle/UI/BattleUIManager.gd" id="13_bui"]
+[ext_resource type="PackedScene" uid="uid://bjvkp3naoqtf0" path="res://SharedUI/UnitActionSelector.tscn" id="14_selec"]
 
-[node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander")]
+[node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander", "battleUI")]
 script = ExtResource("1_p5ih6")
 battleMapScene = ExtResource("2_aumtf")
 unitParent = NodePath("Units")
 battleUnitScene = ExtResource("3_arymd")
 playerCommander = NodePath("PlayerCommander")
+battleUI = NodePath("CanvasLayer/BattleUI")
 
 [node name="CameraController" parent="." unique_id=825045141 instance=ExtResource("3_ut43r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 cameraSpeed = 20.0
 cameraDistance = 30.0
 
-[node name="PlayerCommander" type="Node3D" parent="." unique_id=1758571418 node_paths=PackedStringArray("battleManager", "tileVisuals")]
+[node name="PlayerCommander" type="Node3D" parent="." unique_id=1758571418 node_paths=PackedStringArray("battleManager", "tileVisuals", "battleUI")]
 script = ExtResource("4_dme4p")
 battleManager = NodePath("..")
 tileVisuals = NodePath("TileVisuals")
+battleUI = NodePath("../CanvasLayer/BattleUI")
 
 [node name="TileVisuals" type="Node3D" parent="PlayerCommander" unique_id=2034595496 node_paths=PackedStringArray("battleManager")]
 script = ExtResource("6_h1stm")
@@ -33,5 +40,70 @@ battleManager = NodePath("../..")
 hoverMeshMaterial = ExtResource("7_k8abi")
 hiddenMeshMaterial = ExtResource("8_o6f3u")
 walkableTilesMeshMaterial = ExtResource("9_om3gc")
+pathFillMaterial = ExtResource("10_pfill")
+pathOutlineMaterial = ExtResource("11_poutl")
 
 [node name="Units" type="Node3D" parent="." unique_id=1826007964]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1310592215]
+
+[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("12_theme")
+script = ExtResource("13_bui")
+playerCommander = NodePath("../../PlayerCommander")
+unitActionSelector = NodePath("UnitActionSelector")
+selectedUnitDisplay = NodePath("SelectedUnitDisplay")
+selectedUnitLabel = NodePath("SelectedUnitDisplay/MarginContainer/HBoxContainer/SelectedUnitLabel")
+
+[node name="SelectedUnitDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1499283606]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleUI/SelectedUnitDisplay" unique_id=1960473819]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer" unique_id=1144201577]
+layout_mode = 2
+
+[node name="SelectedUnitLabel" type="Label" parent="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer" unique_id=402417685]
+layout_mode = 2
+text = "Unit Name"
+vertical_alignment = 1
+
+[node name="DeselectButton" type="Button" parent="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer" unique_id=1716843027]
+layout_mode = 2
+text = "Deselect"
+
+[node name="UnitActionSelector" parent="CanvasLayer/BattleUI" unique_id=1654803934 instance=ExtResource("14_selec")]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 64.615
+offset_top = -55.5
+offset_right = 174.61502
+offset_bottom = 55.5
+grow_vertical = 2
+
+[connection signal="pressed" from="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="CanvasLayer/BattleUI" method="_on_deselect_button_pressed"]
+[connection signal="movePressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_move_pressed"]
+[connection signal="waitPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_wait_pressed"]
+[connection signal="cancelPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_cancel_pressed"]

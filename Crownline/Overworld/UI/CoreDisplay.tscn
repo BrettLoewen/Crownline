@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dw0xixd31r6q5" path="res://Overworld/UI/CityBar.tscn" id="10_dtuk5"]
 [ext_resource type="PackedScene" uid="uid://dfsolows27c4" path="res://Overworld/UI/PauseMenu.tscn" id="10_qp17h"]
 [ext_resource type="PackedScene" uid="uid://cmi6dylv2odlo" path="res://Overworld/UI/EmpireQuickAccess.tscn" id="11_qp17h"]
-[ext_resource type="Script" uid="uid://cov55kovrh58e" path="res://Overworld/UI/UnitActionSelector.gd" id="11_t6mhb"]
+[ext_resource type="PackedScene" uid="uid://bjvkp3naoqtf0" path="res://SharedUI/UnitActionSelector.tscn" id="11_t6mhb"]
 [ext_resource type="PackedScene" uid="uid://cxmw757yc5fud" path="res://Overworld/UI/CityControlUI.tscn" id="12_t6mhb"]
 
 [node name="CoreDisplay" type="Control" unique_id=1866020560 node_paths=PackedStringArray("commodityManager", "turnDisplay", "cityBars", "quickAccess", "cityControlUI", "pauseMenu", "unitDisplay", "unitDisplayLabel", "unitActionSelector")]
@@ -155,7 +155,7 @@ vertical_alignment = 1
 layout_mode = 2
 text = "Deselect"
 
-[node name="UnitActionSelector" type="PanelContainer" parent="." unique_id=1654803934 node_paths=PackedStringArray("moveButton", "attackButton", "cancelButton")]
+[node name="UnitActionSelector" parent="." unique_id=1654803934 instance=ExtResource("11_t6mhb")]
 visible = false
 layout_mode = 1
 anchors_preset = 4
@@ -166,31 +166,6 @@ offset_top = -55.5
 offset_right = 174.61502
 offset_bottom = 55.5
 grow_vertical = 2
-script = ExtResource("11_t6mhb")
-moveButton = NodePath("MarginContainer/VBoxContainer/MoveButton")
-attackButton = NodePath("MarginContainer/VBoxContainer/AttackButton")
-cancelButton = NodePath("MarginContainer/VBoxContainer/CancelButton")
-
-[node name="MarginContainer" type="MarginContainer" parent="UnitActionSelector" unique_id=1749762480]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UnitActionSelector/MarginContainer" unique_id=2038661367]
-layout_mode = 2
-
-[node name="MoveButton" type="Button" parent="UnitActionSelector/MarginContainer/VBoxContainer" unique_id=608483926]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-text = "Move"
-
-[node name="AttackButton" type="Button" parent="UnitActionSelector/MarginContainer/VBoxContainer" unique_id=2136550424]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-text = "Attack"
-
-[node name="CancelButton" type="Button" parent="UnitActionSelector/MarginContainer/VBoxContainer" unique_id=827156717]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-text = "Cancel"
 
 [connection signal="nextTurnSignal" from="TurnDisplay" to="." method="_on_turn_display_next_turn_signal"]
 [connection signal="pressed" from="TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton" to="TurnDisplay" method="_on_next_turn_button_pressed"]
@@ -205,6 +180,3 @@ text = "Cancel"
 [connection signal="attackPressed" from="UnitActionSelector" to="." method="_on_unit_action_selector_attack_pressed"]
 [connection signal="cancelPressed" from="UnitActionSelector" to="." method="_on_unit_action_selector_cancel_pressed"]
 [connection signal="movePressed" from="UnitActionSelector" to="." method="_on_unit_action_selector_move_pressed"]
-[connection signal="pressed" from="UnitActionSelector/MarginContainer/VBoxContainer/MoveButton" to="UnitActionSelector" method="_on_move_button_pressed"]
-[connection signal="pressed" from="UnitActionSelector/MarginContainer/VBoxContainer/AttackButton" to="UnitActionSelector" method="_on_attack_button_pressed"]
-[connection signal="pressed" from="UnitActionSelector/MarginContainer/VBoxContainer/CancelButton" to="UnitActionSelector" method="_on_cancel_button_pressed"]

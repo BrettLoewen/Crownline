@@ -76,10 +76,7 @@ func ChooseTarget(coords: Vector2i) -> void:
 	state = ControllerState.TargetChosen
 
 	var selector: UnitActionSelector = overworldManager.coreUIManager.unitActionSelector
-	selector.moveButton.visible = selectedAction == "Move"
-	selector.attackButton.visible = selectedAction == "Attack"
-	selector.cancelButton.visible = true
-	selector.visible = true
+	selector.ShowActions(selectedAction == "Move", false, selectedAction == "Attack")
 
 # Drops the chosen target but keeps the unit selected
 func CancelTarget() -> void:
