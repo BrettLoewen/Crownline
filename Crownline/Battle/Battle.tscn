@@ -47,7 +47,7 @@ pathOutlineMaterial = ExtResource("11_poutl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1310592215]
 
-[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel")]
+[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "battleManager", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel", "turnLabel", "nextTurnButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,9 +58,12 @@ mouse_filter = 2
 theme = ExtResource("12_theme")
 script = ExtResource("13_bui")
 playerCommander = NodePath("../../PlayerCommander")
+battleManager = NodePath("../..")
 unitActionSelector = NodePath("UnitActionSelector")
 selectedUnitDisplay = NodePath("SelectedUnitDisplay")
 selectedUnitLabel = NodePath("SelectedUnitDisplay/MarginContainer/HBoxContainer/SelectedUnitLabel")
+turnLabel = NodePath("TurnDisplay/MarginContainer/VBoxContainer/TurnLabel")
+nextTurnButton = NodePath("TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton")
 
 [node name="SelectedUnitDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1499283606]
 visible = false
@@ -103,6 +106,35 @@ offset_right = 174.61502
 offset_bottom = 55.5
 grow_vertical = 2
 
+[node name="TurnDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1137560913]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleUI/TurnDisplay" unique_id=1784905529]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/BattleUI/TurnDisplay/MarginContainer" unique_id=693170372]
+layout_mode = 2
+
+[node name="TurnLabel" type="Label" parent="CanvasLayer/BattleUI/TurnDisplay/MarginContainer/VBoxContainer" unique_id=2035815478]
+layout_mode = 2
+text = "Turn 1"
+horizontal_alignment = 1
+
+[node name="NextTurnButton" type="Button" parent="CanvasLayer/BattleUI/TurnDisplay/MarginContainer/VBoxContainer" unique_id=1218893620]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Next Turn"
+
+[connection signal="pressed" from="CanvasLayer/BattleUI/TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton" to="CanvasLayer/BattleUI" method="_on_next_turn_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="CanvasLayer/BattleUI" method="_on_deselect_button_pressed"]
 [connection signal="movePressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_move_pressed"]
 [connection signal="waitPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_wait_pressed"]

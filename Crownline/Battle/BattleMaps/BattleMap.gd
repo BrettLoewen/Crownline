@@ -8,9 +8,20 @@ var tileSize: Vector2 = Vector2(2.0, 2.0)
 var tilemapSizeX: int = 20
 var tilemapSizeZ: int = 25
 
+# Where units start the battle. The battle manager uses them in order, starting from the first.
+# Attackers start out on the grass, defenders start inside the town walls.
+var attackerSpawnPoints: Array[Vector2i] = []
+var defenderSpawnPoints: Array[Vector2i] = []
+
 
 func Setup() -> void:
 	GenerateTilemapV1()
+	GenerateSpawnPointsV1()
+
+
+func GenerateSpawnPointsV1() -> void:
+	attackerSpawnPoints = [Vector2i(10, 8), Vector2i(9, 8), Vector2i(11, 8), Vector2i(10, 9), Vector2i(9, 9), Vector2i(11, 9), Vector2i(8, 8), Vector2i(10, 7)]
+	defenderSpawnPoints = [Vector2i(10, 16), Vector2i(9, 16), Vector2i(11, 16), Vector2i(10, 17), Vector2i(9, 17), Vector2i(11, 17), Vector2i(8, 16), Vector2i(12, 16)]
 
 
 func GenerateTilemapV1() -> void:

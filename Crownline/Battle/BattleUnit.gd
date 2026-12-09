@@ -95,4 +95,9 @@ func CanAccessTile(tile: BattleTileData) -> bool:
 	if tile.terrainType == BattleTileData.BATTLE_TILE_TERRAIN_TYPE.INACCESSIBLE:
 		return false
 
+	# Units can move through allied units, but units that aren't allied block the tile like terrain does
+	var unitOnTile: UnitData = battleManager.GetUnitAt(tile.coords)
+	if unitOnTile != null and not battleManager.IsAlliedUnit(unitData, unitOnTile):
+		return false
+
 	return true

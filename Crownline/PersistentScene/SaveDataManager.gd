@@ -19,6 +19,10 @@ var activeEmpireIndex: int
 var turn: int = 1
 var maxTurns: int = 300
 
+# Battles count their turns separately from the overworld
+var battleTurn: int = 0
+var battleActiveEmpireIndex: int = 0
+
 func _init() -> void:
 	instance = self
 
@@ -29,6 +33,8 @@ func LoadGameData() -> void:
 	if playerEmpireId == "":
 		turn = 0
 		activeEmpireIndex = 0
+		battleTurn = 0
+		battleActiveEmpireIndex = 0
 		mapData = null
 		empires = {}
 		cities = {}

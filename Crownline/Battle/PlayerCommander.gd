@@ -36,7 +36,8 @@ func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Ve
 	if _event.is_action_pressed("MouseSelect"):
 		match state:
 			ControllerState.NothingSelected:
-				if not isOnMap:
+				# Units can only be selected during the player's own turn
+				if not isOnMap or battleManager.GetActiveEmpireId() != empire.empireId:
 					return
 				var unit: UnitData = battleManager.GetUnitAt(mouseTileCoords)
 				if unit != null and unit.empire == empire.empireId and unit.battleHasActed == false:
@@ -197,13 +198,17 @@ func UnitMoveAction() -> void:
 	tileVisuals.ClearPath()
 	state = ControllerState.Walking
 	selectedUnit.battleCoords = targetCoords
+	selectedUnit.battleHasActed = true
 	selectedUnit.battleUnit.WalkPath(points)
+	battleUI.UpdateTurnDisplay()
 
 
 func UnitWaitAction() -> void:
 	if state != ControllerState.TargetChosen:
 		return
+	selectedUnit.battleHasActed = true
 	DeselectUnit()
+	battleUI.UpdateTurnDisplay()
 
 
 func CancelAction() -> void:
@@ -219,4 +224,5 @@ func UnitFinishedWalking(unit: UnitData) -> void:
 
 	state = ControllerState.UnitSelected
 	DeselectUnit()
+	battleUI.UpdateTurnDisplay()
 #endregion

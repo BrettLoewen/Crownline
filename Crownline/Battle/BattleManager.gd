@@ -13,6 +13,9 @@ var battleMap: BattleMap
 
 # Every unit taking part in this battle
 var battleUnits: Array[UnitData] = []
+# Every empire with units in this battle, in turn order
+var battleEmpireIds: Array[String] = []
+
 
 func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	print("Empire " + attackingEmpire + " is attacking " + str(targetCoords))
@@ -31,11 +34,47 @@ func Setup(attackingEmpire: String, targetCoords: Vector2i) -> void:
 	staticBody.add_child(collisionShape)
 	staticBody.input_event.connect(playerCommander.HandleMouseMeshInput)
 
-	playerCommander.empire = GameManager.instance.GetActiveEmpire()
+	var saveData: SaveDataManager = SaveDataManager.instance
+	playerCommander.empire = saveData.GetEmpire(saveData.GetPlayerEmpireId()).empire
 	battleUI.Setup()
 
-	var unit = SaveDataManager.instance.units.values()[0]
-	SpawnUnit(unit)
+	SpawnUnits(attackingEmpire)
+
+	# Empires take their turns in the same order as in the overworld
+	for empireId: String in saveData.GetEmpires().keys():
+		if not GetBattleUnitsForEmpire(empireId).is_empty():
+			battleEmpireIds.append(empireId)
+
+	saveData.battleTurn = 1
+	saveData.battleActiveEmpireIndex = 0
+	StartBattleTurn()
+
+
+#region Units
+# For now every unit fights. The attackers start on the attacker spawn points, everyone else defends.
+func SpawnUnits(attackingEmpire: String) -> void:
+	var attackerSpawnIndex: int = 0
+	var defenderSpawnIndex: int = 0
+
+	for unit: UnitData in SaveDataManager.instance.GetUnits().values():
+		var spawnPoints: Array[Vector2i]
+		var spawnIndex: int
+		if unit.empire == attackingEmpire:
+			spawnPoints = battleMap.attackerSpawnPoints
+			spawnIndex = attackerSpawnIndex
+			attackerSpawnIndex += 1
+		else:
+			spawnPoints = battleMap.defenderSpawnPoints
+			spawnIndex = defenderSpawnIndex
+			defenderSpawnIndex += 1
+
+		if spawnIndex >= spawnPoints.size():
+			printerr("Not enough spawn points for " + unit.name + " to join the battle!")
+			continue
+
+		unit.battleCoords = spawnPoints[spawnIndex]
+		unit.battleHasActed = false
+		SpawnUnit(unit)
 
 
 func SpawnUnit(unit: UnitData) -> void:
@@ -58,6 +97,67 @@ func GetUnitAt(coords: Vector2i) -> UnitData:
 		if unit.battleCoords == coords:
 			return unit
 	return null
+
+
+func GetBattleUnitsForEmpire(empireId: String) -> Array[UnitData]:
+	var empireUnits: Array[UnitData] = []
+	for unit: UnitData in battleUnits:
+		if unit.empire == empireId:
+			empireUnits.append(unit)
+	return empireUnits
+
+
+# Allied units can move through each other. There will eventually be alliances between empires,
+# but for now an empire is only allied with itself.
+func IsAlliedUnit(unit: UnitData, otherUnit: UnitData) -> bool:
+	return AreEmpiresAllied(unit.empire, otherUnit.empire)
+
+
+func AreEmpiresAllied(empireId: String, otherEmpireId: String) -> bool:
+	return empireId == otherEmpireId
+#endregion
+
+
+#region Turns
+func GetActiveEmpireId() -> String:
+	return battleEmpireIds[SaveDataManager.instance.battleActiveEmpireIndex]
+
+
+func StartBattleTurn() -> void:
+	var empireId: String = GetActiveEmpireId()
+
+	# Tell all of the empire's units they can act again
+	for unit: UnitData in GetBattleUnitsForEmpire(empireId):
+		unit.battleHasActed = false
+
+	battleUI.UpdateTurnDisplay()
+
+	# The AI doesn't do anything in battles yet, so it skips its turn
+	if empireId != playerCommander.empire.empireId:
+		for unit: UnitData in GetBattleUnitsForEmpire(empireId):
+			unit.battleHasActed = true
+		EndBattleTurn(empireId)
+
+
+func EndBattleTurn(empireId: String) -> void:
+	# Only the active empire can end their turn, and only once all their units have acted
+	if GetActiveEmpireId() != empireId or not CanEndBattleTurn(empireId):
+		return
+
+	var saveData: SaveDataManager = SaveDataManager.instance
+	saveData.battleActiveEmpireIndex += 1
+	if saveData.battleActiveEmpireIndex >= battleEmpireIds.size():
+		saveData.battleActiveEmpireIndex = 0
+		saveData.battleTurn += 1
+	StartBattleTurn()
+
+
+func CanEndBattleTurn(empireId: String) -> bool:
+	for unit: UnitData in GetBattleUnitsForEmpire(empireId):
+		if not unit.battleHasActed:
+			return false
+	return true
+#endregion
 
 
 func EndBattle() -> void:
