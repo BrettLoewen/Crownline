@@ -8,9 +8,12 @@ signal unitDeselected
 enum ControllerState {
 	NothingSelected, # No unit is selected
 	UnitSelected,    # A unit is selected, hovering previews paths, clicking a tile chooses a target
-	TargetChosen,    # A target tile is locked in, waiting on the action selector
-	Walking,         # The selected unit is walking its path, all selection input is ignored
+	TargetChosen,    # A target tile is locked in, waiting on the action selector (or an attack target to be clicked)
+	Walking,         # The selected unit is walking its path (or attacking), all selection input is ignored
 }
+
+# How long the attacker and defender face each other before the attack lands
+const ATTACK_PAUSE_TIME: float = 0.5
 
 var state: ControllerState = ControllerState.NothingSelected
 
@@ -27,6 +30,14 @@ var walkableTiles: Dictionary[Vector2i, BattleTileData] = {}
 var path: Array[BattleTileData] = []
 var pathCost: float = 0.0
 var targetCoords: Vector2i
+
+# Every tile the selected unit could attack after moving. Kept as a dictionary to avoid duplicates.
+var attackableTiles: Dictionary[Vector2i, bool] = {}
+# Enemy units in range of the chosen target tile, and which of them would be attacked
+var attackTargets: Array[UnitData] = []
+var currentAttackTarget: UnitData
+# Set when the attack action is chosen, so the attack happens once the unit arrives
+var pendingAttackTarget: UnitData
 
 
 func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
@@ -46,7 +57,13 @@ func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Ve
 					print("No unit to select")
 			ControllerState.UnitSelected:
 				ClickTile(mouseTileCoords)
-			# TargetChosen: the action selector has to be used or cancelled first
+			ControllerState.TargetChosen:
+				# Clicking an attack target is the same as choosing it and pressing the attack button.
+				# Anything else needs the action selector to be used or cancelled first.
+				var targetUnit: UnitData = GetAttackTargetAt(mouseTileCoords)
+				if targetUnit != null:
+					SetAttackTarget(targetUnit)
+					UnitAttackAction()
 			# Walking: wait for the unit to arrive
 	elif _event is InputEventMouseMotion:
 		if not isOnMap:
@@ -55,6 +72,11 @@ func HandleMouseMeshInput(_camera: Node, _event: InputEvent, _event_position: Ve
 		# Only preview paths while choosing a target
 		if state == ControllerState.UnitSelected:
 			UpdatePath(mouseTileCoords)
+		# Hovering over an attack target makes it the one that would be attacked
+		elif state == ControllerState.TargetChosen:
+			var targetUnit: UnitData = GetAttackTargetAt(mouseTileCoords)
+			if targetUnit != null:
+				SetAttackTarget(targetUnit)
 
 
 func SelectUnit(unit: UnitData) -> void:
@@ -76,6 +98,14 @@ func SelectUnit(unit: UnitData) -> void:
 	walkableCoords.assign(walkableTiles.keys())
 	tileVisuals.ShowWalkableTiles(walkableCoords)
 
+	CalculateAttackableTiles()
+	# Walkable tiles can always be attacked from a neighbouring walkable tile, so only show the others
+	var attackableOnlyCoords: Array[Vector2i] = []
+	for coords: Vector2i in attackableTiles:
+		if not walkableTiles.has(coords):
+			attackableOnlyCoords.append(coords)
+	tileVisuals.ShowAttackableTiles(attackableOnlyCoords)
+
 	unitSelected.emit(unit)
 
 
@@ -89,9 +119,13 @@ func DeselectUnit() -> bool:
 	walkableTiles = {}
 	path = []
 	pathCost = 0.0
+	attackableTiles = {}
+	pendingAttackTarget = null
 	battleUI.unitActionSelector.visible = false
 	tileVisuals.ClearWalkableTiles()
+	tileVisuals.ClearAttackableTiles()
 	tileVisuals.ClearPath()
+	ClearAttackTargets()
 	state = ControllerState.NothingSelected
 	unitDeselected.emit()
 	return true
@@ -117,9 +151,58 @@ func ChooseTarget(coords: Vector2i) -> void:
 	targetCoords = coords
 	state = ControllerState.TargetChosen
 
+	# Swap the attackable tiles for just the ones in range of the target tile
+	var tilesInRange: Array[Vector2i] = battleManager.GetTilesInAttackRange(coords, selectedUnit.GetBattleAttackDistance())
+	tileVisuals.ClearAttackableTiles()
+	tileVisuals.ShowAttackRange(tilesInRange)
+	
+	attackTargets = []
+	for tileCoords: Vector2i in tilesInRange:
+		var unitOnTile: UnitData = battleManager.GetUnitAt(tileCoords)
+		if unitOnTile != null and not battleManager.IsAlliedUnit(selectedUnit, unitOnTile):
+			attackTargets.append(unitOnTile)
+	if not attackTargets.is_empty():
+		SetAttackTarget(attackTargets[0])
+	
 	# A unit can't move to the tile it is already on, but it can wait there
 	var isCurrentTile: bool = coords == selectedUnit.battleCoords
-	battleUI.unitActionSelector.ShowActions(not isCurrentTile, isCurrentTile, false)
+	battleUI.unitActionSelector.ShowActions(not isCurrentTile, isCurrentTile, not attackTargets.is_empty())
+
+
+#region Attack targets
+# Considers every tile the unit could end its move on, and every tile it could attack from there
+func CalculateAttackableTiles() -> void:
+	attackableTiles = {}
+	var attackDistance: int = selectedUnit.GetBattleAttackDistance()
+	for coords: Vector2i in walkableTiles:
+		# The unit can't attack from a tile it can't stop on
+		var unitOnTile: UnitData = battleManager.GetUnitAt(coords)
+		if unitOnTile != null and unitOnTile != selectedUnit:
+			continue
+		for tileCoords: Vector2i in battleManager.GetTilesInAttackRange(coords, attackDistance):
+			attackableTiles.set(tileCoords, true)
+
+
+func GetAttackTargetAt(coords: Vector2i) -> UnitData:
+	for unit: UnitData in attackTargets:
+		if unit.battleCoords == coords:
+			return unit
+	return null
+
+
+func SetAttackTarget(unit: UnitData) -> void:
+	currentAttackTarget = unit
+	tileVisuals.ShowTargetMarker(unit.battleCoords)
+	battleUI.ShowAttackTarget(unit)
+
+
+func ClearAttackTargets() -> void:
+	attackTargets = []
+	currentAttackTarget = null
+	tileVisuals.ClearAttackRange()
+	tileVisuals.ClearTargetMarker()
+	battleUI.HideAttackTarget()
+#endregion
 
 
 #region Path
@@ -203,6 +286,50 @@ func UnitMoveAction() -> void:
 	battleUI.UpdateTurnDisplay()
 
 
+func UnitAttackAction() -> void:
+	if state != ControllerState.TargetChosen or currentAttackTarget == null:
+		return
+	
+	pendingAttackTarget = currentAttackTarget
+	var points: Array[Vector3] = GetPathPoints()
+	var needsToWalk: bool = not path.is_empty()
+	battleUI.unitActionSelector.visible = false
+	tileVisuals.ClearWalkableTiles()
+	tileVisuals.ClearPath()
+	ClearAttackTargets()
+	state = ControllerState.Walking
+	selectedUnit.battleHasActed = true
+	battleUI.UpdateTurnDisplay()
+	
+	# Walk over to the target tile first, unless the unit is already on it
+	if needsToWalk:
+		selectedUnit.battleCoords = targetCoords
+		selectedUnit.battleUnit.WalkPath(points)
+	else:
+		StartAttack()
+
+
+# The attacker and defender turn to face each other, then the attack lands after a short pause
+func StartAttack() -> void:
+	var attacker: UnitData = selectedUnit
+	var defender: UnitData = pendingAttackTarget
+	pendingAttackTarget = null
+	
+	attacker.battleUnit.FacePosition(defender.battleUnit.global_position)
+	defender.battleUnit.FacePosition(attacker.battleUnit.global_position)
+	
+	# Connected (rather than awaited) so nothing happens if the battle is left during the pause
+	get_tree().create_timer(ATTACK_PAUSE_TIME).timeout.connect(FinishAttack.bind(attacker, defender))
+
+
+func FinishAttack(attacker: UnitData, defender: UnitData) -> void:
+	state = ControllerState.UnitSelected
+	DeselectUnit()
+	battleUI.UpdateTurnDisplay()
+	# Done last, since the battle might end and get cleaned up because of it
+	battleManager.Attack(attacker, defender)
+
+
 func UnitWaitAction() -> void:
 	if state != ControllerState.TargetChosen:
 		return
@@ -220,6 +347,10 @@ func CancelAction() -> void:
 # Connected per unit with the unit bound, so this always knows which unit arrived
 func UnitFinishedWalking(unit: UnitData) -> void:
 	if unit != selectedUnit or state != ControllerState.Walking:
+		return
+
+	if pendingAttackTarget != null:
+		StartAttack()
 		return
 
 	state = ControllerState.UnitSelected

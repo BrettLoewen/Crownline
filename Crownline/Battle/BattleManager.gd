@@ -84,13 +84,15 @@ func SpawnNewUnits(attackingEmpire: String) -> void:
 
 		unit.battleCoords = spawnPoints[spawnIndex]
 		unit.battleHasActed = false
+		unit.battleDefeated = false
 		SpawnUnit(unit)
 
 
-# Puts every unit back where it was saved
+# Puts every unit that is still fighting back where it was saved
 func SpawnSavedUnits() -> void:
 	for unit: UnitData in SaveDataManager.instance.GetUnits().values():
-		SpawnUnit(unit)
+		if not unit.battleDefeated:
+			SpawnUnit(unit)
 
 
 func SpawnUnit(unit: UnitData) -> void:
@@ -131,6 +133,49 @@ func IsAlliedUnit(unit: UnitData, otherUnit: UnitData) -> bool:
 
 func AreEmpiresAllied(empireId: String, otherEmpireId: String) -> bool:
 	return empireId == otherEmpireId
+
+
+# Every tile within the distance (in a Manhattan diamond, like Fire Emblem), ignoring terrain.
+# Doesn't include the tile at coords itself.
+func GetTilesInAttackRange(coords: Vector2i, attackDistance: int) -> Array[Vector2i]:
+	var tilesInRange: Array[Vector2i] = []
+	for x: int in range(-attackDistance, attackDistance + 1):
+		var remainingDistance: int = attackDistance - abs(x)
+		for y: int in range(-remainingDistance, remainingDistance + 1):
+			var tileCoords: Vector2i = Vector2i(coords.x + x, coords.y + y)
+			if tileCoords != coords and battleMap.tilemap.has(tileCoords):
+				tilesInRange.append(tileCoords)
+	return tilesInRange
+#endregion
+
+
+#region Combat
+# For now attacks always instantly defeat the defender. Eventually this will become a full fight.
+func Attack(attacker: UnitData, defender: UnitData) -> void:
+	print(attacker.name + " attacks " + defender.name)
+	attacker.battleHasActed = true
+	DefeatUnit(defender)
+	CheckForBattleEnd()
+
+
+# Removes the unit from the battle. It stays defeated (in the save data) until the battle ends.
+func DefeatUnit(unit: UnitData) -> void:
+	unit.battleDefeated = true
+	battleUnits.erase(unit)
+	if is_instance_valid(unit.battleUnit):
+		unit.battleUnit.queue_free()
+	unit.battleUnit = null
+	battleUI.UpdateUnitsLeftDisplay()
+
+
+# The battle is over once any empire has no units left
+func CheckForBattleEnd() -> bool:
+	for empireId: String in battleEmpireIds:
+		if GetBattleUnitsForEmpire(empireId).is_empty():
+			print(SaveDataManager.instance.GetEmpire(empireId).name + " has been defeated")
+			EndBattle()
+			return true
+	return false
 #endregion
 
 
@@ -176,5 +221,6 @@ func CanEndBattleTurn(empireId: String) -> bool:
 #endregion
 
 
+# Will eventually also report the result of the battle back to the overworld
 func EndBattle() -> void:
 	GameManager.instance.EndBattle()

@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://b7bpeixlfmxph" path="res://Battle/UI/BattleUIManager.gd" id="13_bui"]
 [ext_resource type="PackedScene" uid="uid://bjvkp3naoqtf0" path="res://SharedUI/UnitActionSelector.tscn" id="14_selec"]
 [ext_resource type="PackedScene" uid="uid://dji5aemmfnrp3" path="res://Battle/UI/BattlePauseMenu.tscn" id="15_pause"]
+[ext_resource type="Material" uid="uid://c351tyi6lplfp" path="res://Battle/TileVisuals/AttackableTilesMaterial.tres" id="16_attak"]
+[ext_resource type="Material" uid="uid://cr34k2tys0oyd" path="res://Battle/TileVisuals/TargetMarkerMaterial.tres" id="17_targt"]
 
 [node name="BattleManager" type="Node3D" unique_id=624129525 node_paths=PackedStringArray("unitParent", "playerCommander", "battleUI")]
 script = ExtResource("1_p5ih6")
@@ -43,12 +45,14 @@ hiddenMeshMaterial = ExtResource("8_o6f3u")
 walkableTilesMeshMaterial = ExtResource("9_om3gc")
 pathFillMaterial = ExtResource("10_pfill")
 pathOutlineMaterial = ExtResource("11_poutl")
+attackableTilesMeshMaterial = ExtResource("16_attak")
+targetMarkerMaterial = ExtResource("17_targt")
 
 [node name="Units" type="Node3D" parent="." unique_id=1826007964]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1310592215]
 
-[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "battleManager", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel", "turnLabel", "nextTurnButton", "unitsLeftContainer", "pauseMenu")]
+[node name="BattleUI" type="Control" parent="CanvasLayer" unique_id=1062519344 node_paths=PackedStringArray("playerCommander", "battleManager", "unitActionSelector", "selectedUnitDisplay", "selectedUnitLabel", "turnLabel", "nextTurnButton", "unitsLeftContainer", "pauseMenu", "attackTargetDisplay", "attackTargetLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,6 +71,8 @@ turnLabel = NodePath("TurnDisplay/MarginContainer/VBoxContainer/TurnLabel")
 nextTurnButton = NodePath("TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton")
 unitsLeftContainer = NodePath("UnitsLeftDisplay/MarginContainer/UnitsLeftContainer")
 pauseMenu = NodePath("PauseMenu")
+attackTargetDisplay = NodePath("AttackTargetDisplay")
+attackTargetLabel = NodePath("AttackTargetDisplay/MarginContainer/AttackTargetLabel")
 
 [node name="SelectedUnitDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1499283606]
 visible = false
@@ -153,6 +159,26 @@ layout_mode = 2
 [node name="UnitsLeftContainer" type="HBoxContainer" parent="CanvasLayer/BattleUI/UnitsLeftDisplay/MarginContainer" unique_id=1882460217]
 layout_mode = 2
 
+[node name="AttackTargetDisplay" type="PanelContainer" parent="CanvasLayer/BattleUI" unique_id=1795214396]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 64.615
+offset_top = -100.0
+offset_right = 174.61502
+offset_bottom = -64.0
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BattleUI/AttackTargetDisplay" unique_id=1205832468]
+layout_mode = 2
+
+[node name="AttackTargetLabel" type="Label" parent="CanvasLayer/BattleUI/AttackTargetDisplay/MarginContainer" unique_id=1689130475]
+layout_mode = 2
+text = "Target: Unit Name"
+horizontal_alignment = 1
+
 [node name="PauseMenu" parent="CanvasLayer/BattleUI" unique_id=999653066 instance=ExtResource("15_pause")]
 visible = false
 layout_mode = 1
@@ -161,5 +187,6 @@ layout_mode = 1
 [connection signal="pressed" from="CanvasLayer/BattleUI/TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton" to="CanvasLayer/BattleUI" method="_on_next_turn_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/BattleUI/SelectedUnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="CanvasLayer/BattleUI" method="_on_deselect_button_pressed"]
 [connection signal="movePressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_move_pressed"]
+[connection signal="attackPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_attack_pressed"]
 [connection signal="waitPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_wait_pressed"]
 [connection signal="cancelPressed" from="CanvasLayer/BattleUI/UnitActionSelector" to="CanvasLayer/BattleUI" method="_on_unit_action_selector_cancel_pressed"]

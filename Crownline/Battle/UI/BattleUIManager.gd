@@ -10,6 +10,8 @@ extends Control
 @export var nextTurnButton: Button
 @export var unitsLeftContainer: Container
 @export var pauseMenu: BattlePauseMenu
+@export var attackTargetDisplay: Control
+@export var attackTargetLabel: Label
 
 var isPaused: bool = false
 
@@ -17,6 +19,7 @@ var isPaused: bool = false
 func Setup() -> void:
 	unitActionSelector.visible = false
 	selectedUnitDisplay.visible = false
+	attackTargetDisplay.visible = false
 	UnpauseGame()
 
 	playerCommander.unitSelected.connect(_on_player_commander_unit_selected)
@@ -64,6 +67,15 @@ func UpdateUnitsLeftDisplay() -> void:
 		unitsLeftContainer.add_child(label)
 
 
+func ShowAttackTarget(unit: UnitData) -> void:
+	attackTargetLabel.text = "Target: " + unit.name
+	attackTargetDisplay.visible = true
+
+
+func HideAttackTarget() -> void:
+	attackTargetDisplay.visible = false
+
+
 func _on_next_turn_button_pressed() -> void:
 	battleManager.EndBattleTurn(playerCommander.empire.empireId)
 
@@ -87,6 +99,10 @@ func _on_deselect_button_pressed() -> void:
 
 func _on_unit_action_selector_move_pressed() -> void:
 	playerCommander.UnitMoveAction()
+
+
+func _on_unit_action_selector_attack_pressed() -> void:
+	playerCommander.UnitAttackAction()
 
 
 func _on_unit_action_selector_wait_pressed() -> void:

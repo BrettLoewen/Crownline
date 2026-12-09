@@ -2,6 +2,9 @@ class_name BattleTileVisuals
 extends Node3D
 
 const WALKABLE_TILES_HEIGHT: float = 0.05
+# Attackable tiles never overlap walkable tiles, but the attack range does, so it sits on top
+const ATTACKABLE_TILES_HEIGHT: float = 0.05
+const ATTACK_RANGE_HEIGHT: float = 0.07
 const PATH_OUTLINE_HEIGHT: float = 0.1
 const PATH_FILL_HEIGHT: float = 0.12
 
@@ -14,6 +17,16 @@ var playerHoverMesh: MeshInstance3D = null
 var walkableTilesMesh: MeshInstance3D
 @export var walkableTilesMeshMaterial: Material
 
+var attackableTilesMesh: MeshInstance3D
+var attackRangeMesh: MeshInstance3D
+@export var attackableTilesMeshMaterial: Material
+
+# Floats above the unit that would be attacked
+var targetMarker: MeshInstance3D
+@export var targetMarkerMaterial: Material
+@export var targetMarkerHeight: float = 2.6
+var targetMarkerTime: float = 0.0
+
 var pathMesh: MeshInstance3D
 @export var pathFillMaterial: Material
 @export var pathOutlineMaterial: Material
@@ -23,6 +36,13 @@ var pathMesh: MeshInstance3D
 @export var arrowLength: float = 0.9
 # How far past the destination tile's center the arrow's tip sits
 @export var arrowTipOffset: float = 0.3
+
+
+func _process(delta: float) -> void:
+	# Bob the target marker up and down so it catches the eye
+	if is_instance_valid(targetMarker):
+		targetMarkerTime += delta
+		targetMarker.position.y = targetMarkerHeight + (sin(targetMarkerTime * 4.0) * 0.15)
 
 
 func CreateHoverMesh() -> void:
@@ -98,6 +118,46 @@ func ShowWalkableTiles(walkableTiles: Array[Vector2i]) -> void:
 
 func ClearWalkableTiles() -> void:
 	walkableTilesMesh = FreeMesh(walkableTilesMesh)
+
+
+# Tiles the selected unit could attack after moving, not including the walkable tiles
+func ShowAttackableTiles(attackableTiles: Array[Vector2i]) -> void:
+	ClearAttackableTiles()
+	attackableTilesMesh = CreateTilesMesh(attackableTiles, ATTACKABLE_TILES_HEIGHT, attackableTilesMeshMaterial)
+
+
+func ClearAttackableTiles() -> void:
+	attackableTilesMesh = FreeMesh(attackableTilesMesh)
+
+
+# Tiles in attack range of the chosen target tile
+func ShowAttackRange(tilesInRange: Array[Vector2i]) -> void:
+	ClearAttackRange()
+	attackRangeMesh = CreateTilesMesh(tilesInRange, ATTACK_RANGE_HEIGHT, attackableTilesMeshMaterial)
+
+
+func ClearAttackRange() -> void:
+	attackRangeMesh = FreeMesh(attackRangeMesh)
+
+
+# An upside down cone pointing at the unit on the tile
+func ShowTargetMarker(coords: Vector2i) -> void:
+	if not is_instance_valid(targetMarker):
+		var cone: CylinderMesh = CylinderMesh.new()
+		cone.top_radius = 0.35
+		cone.bottom_radius = 0.0
+		cone.height = 0.6
+		targetMarker = MeshInstance3D.new()
+		targetMarker.mesh = cone
+		targetMarker.material_override = targetMarkerMaterial
+		self.add_child(targetMarker)
+	
+	var tileCenter: Vector3 = battleManager.battleMap.CoordsToPositionCenter(coords)
+	targetMarker.position = Vector3(tileCenter.x, targetMarkerHeight, tileCenter.z)
+
+
+func ClearTargetMarker() -> void:
+	targetMarker = FreeMesh(targetMarker)
 
 
 # Builds one mesh with a square for every tile, all at the given height
