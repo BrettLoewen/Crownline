@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M32 54C26.05 40.4 15 33.6 15 20C15 10.65 22.65 3 32 3C41.35 3 49 10.65 49 20C49 33.6 37.95 40.4 32 54ZM25.2 20C25.2 16.24 28.24 13.2 32 13.2C35.76 13.2 38.8 16.24 38.8 20C38.8 23.76 35.76 26.8 32 26.8C28.24 26.8 25.2 23.76 25.2 20Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/></mask>
+</defs>
+<g mask="url(#m0)"><path d="M7 52C7 47.03 18.19 43 32 43C45.81 43 57 47.03 57 52C57 56.97 45.81 61 32 61C18.19 61 7 56.97 7 52Z" fill="#fff" fill-rule="evenodd"/></g>
+<path d="M32 54C26.05 40.4 15 33.6 15 20C15 10.65 22.65 3 32 3C41.35 3 49 10.65 49 20C49 33.6 37.95 40.4 32 54ZM25.2 20C25.2 16.24 28.24 13.2 32 13.2C35.76 13.2 38.8 16.24 38.8 20C38.8 23.76 35.76 26.8 32 26.8C28.24 26.8 25.2 23.76 25.2 20Z" fill="#fff" fill-rule="evenodd"/>
+</svg>

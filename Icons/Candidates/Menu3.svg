@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M3 32L9 27.5L55 27.5L61 32L55 36.5L9 36.5Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/><path d="M3 51L9 46.5L55 46.5L61 51L55 55.5L9 55.5Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/></mask>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M3 51L9 46.5L55 46.5L61 51L55 55.5L9 55.5Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/></mask>
+</defs>
+<g mask="url(#m0)"><path d="M3 13L9 8.5L55 8.5L61 13L55 17.5L9 17.5Z" fill="#fff" fill-rule="evenodd"/></g>
+<g mask="url(#m1)"><path d="M3 32L9 27.5L55 27.5L61 32L55 36.5L9 36.5Z" fill="#fff" fill-rule="evenodd"/></g>
+<path d="M3 51L9 46.5L55 46.5L61 51L55 55.5L9 55.5Z" fill="#fff" fill-rule="evenodd"/>
+</svg>

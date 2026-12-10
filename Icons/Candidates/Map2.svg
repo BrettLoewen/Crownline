@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M32 45.74C27.01 34.34 17.75 28.64 17.75 17.25C17.75 9.41 24.16 3 32 3C39.84 3 46.25 9.41 46.25 17.25C46.25 28.64 36.99 34.34 32 45.74ZM26.3 17.25C26.3 14.1 28.85 11.55 32 11.55C35.15 11.55 37.7 14.1 37.7 17.25C37.7 20.39 35.15 22.94 32 22.94C28.85 22.94 26.3 20.39 26.3 17.25Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/></mask>
+</defs>
+<g mask="url(#m0)"><path d="M3.51 20.3L19.79 14.19L19.79 54.89L3.51 61Z" fill="#fff" fill-rule="evenodd"/><path d="M22.33 14.19L41.67 20.3L41.67 61L22.33 54.89Z" fill="#fff" fill-rule="evenodd"/><path d="M44.21 20.3L60.49 14.19L60.49 54.89L44.21 61Z" fill="#fff" fill-rule="evenodd"/></g>
+<path d="M32 45.74C27.01 34.34 17.75 28.64 17.75 17.25C17.75 9.41 24.16 3 32 3C39.84 3 46.25 9.41 46.25 17.25C46.25 28.64 36.99 34.34 32 45.74ZM26.3 17.25C26.3 14.1 28.85 11.55 32 11.55C35.15 11.55 37.7 14.1 37.7 17.25C37.7 20.39 35.15 22.94 32 22.94C28.85 22.94 26.3 20.39 26.3 17.25Z" fill="#fff" fill-rule="evenodd"/>
+</svg>

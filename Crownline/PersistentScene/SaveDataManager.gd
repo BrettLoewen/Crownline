@@ -58,7 +58,7 @@ func LoadGameData() -> void:
 #region Creators
 func CreateItem(item: Item) -> int:
 	nextItemId += 1
-	var newItem: ItemData = ItemData.new(nextItemId, item)
+	ItemData.new(nextItemId, item)
 	return nextItemId
 
 

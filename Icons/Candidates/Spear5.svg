@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M61 3C60.33 14.27 55.03 20.89 44.43 24.87L39.13 19.57C43.11 8.97 49.73 3.67 61 3Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M40.13 27.19L52.38 46.07L43.11 46.07L42.45 56.01L26.21 41.1Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M40.13 27.19L52.38 46.07L43.11 46.07L42.45 56.01L26.21 41.1Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+</defs>
+<g mask="url(#m0)"><path d="M5.34 58.66L38.47 25.53" fill="none" stroke="#fff" stroke-width="4.68" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g mask="url(#m1)"><path d="M61 3C60.33 14.27 55.03 20.89 44.43 24.87L39.13 19.57C43.11 8.97 49.73 3.67 61 3Z" fill="#fff" fill-rule="evenodd"/></g>
+<path d="M40.13 27.19L52.38 46.07L43.11 46.07L42.45 56.01L26.21 41.1Z" fill="#fff" fill-rule="evenodd"/>
+</svg>

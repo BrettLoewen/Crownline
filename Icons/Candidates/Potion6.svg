@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs><mask id="m0" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M24.88 3L39.12 3C40.81 3 42.18 4.37 42.18 6.05L42.18 10.12C42.18 11.81 40.81 13.18 39.12 13.18L24.88 13.18C23.19 13.18 21.82 11.81 21.82 10.12L21.82 6.05C21.82 4.37 23.19 3 24.88 3Z" fill="#000" fill-rule="nonzero" stroke="#000" stroke-width="4.8" stroke-linejoin="round"/><path d="M17.75 44.72C17.75 49.81 20.81 52.86 25.89 54.89" fill="none" stroke="#000" stroke-width="3.26" stroke-linecap="round" stroke-linejoin="round"/></mask>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="M17.75 44.72C17.75 49.81 20.81 52.86 25.89 54.89" fill="none" stroke="#000" stroke-width="3.26" stroke-linecap="round" stroke-linejoin="round"/></mask>
+</defs>
+<g mask="url(#m0)"><path d="M24.88 16.23L39.12 16.23L39.12 25.39C48.28 28.44 54.39 35.56 54.39 43.7C54.39 53.88 45.23 61 32 61C18.77 61 9.61 53.88 9.61 43.7C9.61 35.56 15.72 28.44 24.88 25.39Z" fill="#fff" fill-rule="evenodd"/></g>
+<g mask="url(#m1)"><path d="M24.88 3L39.12 3C40.81 3 42.18 4.37 42.18 6.05L42.18 10.12C42.18 11.81 40.81 13.18 39.12 13.18L24.88 13.18C23.19 13.18 21.82 11.81 21.82 10.12L21.82 6.05C21.82 4.37 23.19 3 24.88 3Z" fill="#fff" fill-rule="evenodd"/></g>
+</svg>

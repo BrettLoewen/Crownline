@@ -2,8 +2,12 @@
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_uh8gy"]
 [ext_resource type="Script" uid="uid://wbqjueq1v5jy" path="res://Overworld/UI/UnitQuickAccess.gd" id="2_dq5ur"]
+[ext_resource type="Texture2D" uid="uid://b2r6qbwfmsiye" path="res://Art/Icons/Map.svg" id="3_bbu5t"]
+[ext_resource type="Texture2D" uid="uid://cai0m3bwmx6sx" path="res://Art/Icons/Menu.svg" id="4_3l1uj"]
 
 [node name="UnitQuickAccess" type="PanelContainer" unique_id=127277327 node_paths=PackedStringArray("unitNameLabel")]
+offset_right = 328.0
+offset_bottom = 33.0
 theme = ExtResource("1_uh8gy")
 script = ExtResource("2_dq5ur")
 unitNameLabel = NodePath("MarginContainer/HBoxContainer/NameLabel")
@@ -16,15 +20,37 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=729714362]
+propagate_maximum_size = false
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 5
 
 [node name="NameLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=1680018106]
 layout_mode = 2
+size_flags_horizontal = 2
 mouse_filter = 2
 text = "Placeholder Name"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="FocusUnitButton" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=1161679009]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("3_bbu5t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OpenUnitUIButton" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=1895856226]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+texture_normal = ExtResource("4_3l1uj")
+ignore_texture_size = true
+stretch_mode = 5
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/FocusUnitButton" to="." method="_on_focus_unit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/OpenUnitUIButton" to="." method="_on_open_unit_ui_button_pressed"]
