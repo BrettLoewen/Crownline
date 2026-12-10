@@ -56,16 +56,16 @@ func DrawDebugTilemapMesh(battleMap: BattleMap) -> void:
 		
 		st.set_uv(Vector2(0, 0))
 		st.set_custom(0, tileAvailableFormatted)
-		st.add_vertex(Vector3(tilePosition.x, 0.1, tilePosition.z))
+		st.add_vertex(Vector3(tilePosition.x, 0.2, tilePosition.z))
 		st.set_uv(Vector2(1, 0))
 		st.set_custom(0, tileAvailableFormatted)
-		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.1, tilePosition.z))
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.2, tilePosition.z))
 		st.set_uv(Vector2(0, 1))
 		st.set_custom(0, tileAvailableFormatted)
-		st.add_vertex(Vector3(tilePosition.x, 0.1, tilePosition.z + battleMap.tileSize.y))
+		st.add_vertex(Vector3(tilePosition.x, 0.2, tilePosition.z + battleMap.tileSize.y))
 		st.set_uv(Vector2(1, 1))
 		st.set_custom(0, tileAvailableFormatted)
-		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.1, tilePosition.z + battleMap.tileSize.y))
+		st.add_vertex(Vector3(tilePosition.x + battleMap.tileSize.x, 0.2, tilePosition.z + battleMap.tileSize.y))
 		
 		st.add_index(indexCount)
 		st.add_index(indexCount + 1)
@@ -83,7 +83,7 @@ func DrawDebugTilemapMesh(battleMap: BattleMap) -> void:
 		var labelPosition: Vector3 = Vector3(0,0,0)
 		labelPosition.x = tilePosition.x + (battleMap.tileSize.x / 2.0)
 		labelPosition.z = tilePosition.z + (battleMap.tileSize.y / 2.0)
-		labelPosition.y = 0.1
+		labelPosition.y = 0.2
 		label.position = labelPosition
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.no_depth_test = true

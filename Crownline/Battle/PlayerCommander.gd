@@ -279,6 +279,7 @@ func UnitMoveAction() -> void:
 	battleUI.unitActionSelector.visible = false
 	tileVisuals.ClearWalkableTiles()
 	tileVisuals.ClearPath()
+	ClearAttackTargets()
 	state = ControllerState.Walking
 	selectedUnit.battleCoords = targetCoords
 	selectedUnit.battleHasActed = true

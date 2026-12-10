@@ -1,12 +1,15 @@
 class_name BattleTileVisuals
 extends Node3D
 
-const WALKABLE_TILES_HEIGHT: float = 0.05
+# Everything is layered by height so nothing clips. The ground itself goes up to about 0.12 (the dirt
+# path), and the debug menu's tilemap is drawn at 0.2, in between the tiles and the path.
+const WALKABLE_TILES_HEIGHT: float = 0.15
 # Attackable tiles never overlap walkable tiles, but the attack range does, so it sits on top
-const ATTACKABLE_TILES_HEIGHT: float = 0.05
-const ATTACK_RANGE_HEIGHT: float = 0.07
-const PATH_OUTLINE_HEIGHT: float = 0.1
-const PATH_FILL_HEIGHT: float = 0.12
+const ATTACKABLE_TILES_HEIGHT: float = 0.15
+const ATTACK_RANGE_HEIGHT: float = 0.17
+const PATH_OUTLINE_HEIGHT: float = 0.22
+const PATH_FILL_HEIGHT: float = 0.24
+const HOVER_HEIGHT: float = 0.26
 
 @export var battleManager: BattleManager
 
@@ -57,27 +60,27 @@ func CreateHoverMesh() -> void:
 	var test: float = 0.5
 
 	st.set_uv(Vector2(0, 0))
-	st.add_vertex(Vector3(cornerPos.x, 0.2, cornerPos.z))
-	st.add_vertex(Vector3(cornerPos.x + test, 0.2, cornerPos.z))
-	st.add_vertex(Vector3(cornerPos.x, 0.2, cornerPos.z + test))
+	st.add_vertex(Vector3(cornerPos.x, HOVER_HEIGHT, cornerPos.z))
+	st.add_vertex(Vector3(cornerPos.x + test, HOVER_HEIGHT, cornerPos.z))
+	st.add_vertex(Vector3(cornerPos.x, HOVER_HEIGHT, cornerPos.z + test))
 	st.add_index(0)
 	st.add_index(1)
 	st.add_index(2)
-	st.add_vertex(Vector3(farCornerPos.x, 0.2, cornerPos.z))
-	st.add_vertex(Vector3(farCornerPos.x, 0.2, cornerPos.z + test))
-	st.add_vertex(Vector3(farCornerPos.x - test, 0.2, cornerPos.z))
+	st.add_vertex(Vector3(farCornerPos.x, HOVER_HEIGHT, cornerPos.z))
+	st.add_vertex(Vector3(farCornerPos.x, HOVER_HEIGHT, cornerPos.z + test))
+	st.add_vertex(Vector3(farCornerPos.x - test, HOVER_HEIGHT, cornerPos.z))
 	st.add_index(3)
 	st.add_index(4)
 	st.add_index(5)
-	st.add_vertex(Vector3(cornerPos.x, 0.2, farCornerPos.z))
-	st.add_vertex(Vector3(cornerPos.x, 0.2, farCornerPos.z - test))
-	st.add_vertex(Vector3(cornerPos.x + test, 0.2, farCornerPos.z))
+	st.add_vertex(Vector3(cornerPos.x, HOVER_HEIGHT, farCornerPos.z))
+	st.add_vertex(Vector3(cornerPos.x, HOVER_HEIGHT, farCornerPos.z - test))
+	st.add_vertex(Vector3(cornerPos.x + test, HOVER_HEIGHT, farCornerPos.z))
 	st.add_index(6)
 	st.add_index(7)
 	st.add_index(8)
-	st.add_vertex(Vector3(farCornerPos.x, 0.2, farCornerPos.z))
-	st.add_vertex(Vector3(farCornerPos.x - test, 0.2, farCornerPos.z))
-	st.add_vertex(Vector3(farCornerPos.x, 0.2, farCornerPos.z - test))
+	st.add_vertex(Vector3(farCornerPos.x, HOVER_HEIGHT, farCornerPos.z))
+	st.add_vertex(Vector3(farCornerPos.x - test, HOVER_HEIGHT, farCornerPos.z))
+	st.add_vertex(Vector3(farCornerPos.x, HOVER_HEIGHT, farCornerPos.z - test))
 	st.add_index(9)
 	st.add_index(10)
 	st.add_index(11)
