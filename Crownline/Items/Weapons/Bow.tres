@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://cuup118iomi4o"]
+
+[ext_resource type="Script" uid="uid://dhj0svn2ia2lu" path="res://Items/Weapon.gd" id="1_u4i6g"]
+
+[resource]
+script = ExtResource("1_u4i6g")
+weaponType = 3
+might = 4
+hit = 80
+speed = 10
+name = "Bow"
+type = 1
+metadata/_custom_type_script = "uid://dhj0svn2ia2lu"

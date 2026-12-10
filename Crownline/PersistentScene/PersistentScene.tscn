@@ -32,6 +32,13 @@
 [ext_resource type="Resource" uid="uid://saxnpjwsj3sl" path="res://Overworld/Commodities/Commodities/Wood.tres" id="24_it3ou"]
 [ext_resource type="Resource" uid="uid://bdvu5dm7gmsle" path="res://Overworld/Commodities/Commodities/Stone.tres" id="25_rnrp7"]
 [ext_resource type="Resource" uid="uid://bv3c4v2l8tu4l" path="res://Overworld/Commodities/Commodities/Bronze.tres" id="26_0a6yl"]
+[ext_resource type="Script" uid="uid://dsvj0x25h2g7l" path="res://Items/Item.gd" id="32_0v1mq"]
+[ext_resource type="Resource" uid="uid://cwwdioehfi0n5" path="res://Items/Weapons/BronzeSword.tres" id="33_vd6yj"]
+[ext_resource type="Resource" uid="uid://4rhl1xy0f1ot" path="res://Items/Weapons/BronzeSpear.tres" id="34_smdwq"]
+[ext_resource type="Resource" uid="uid://b6j7mp63avf6t" path="res://Items/Weapons/BronzeAxe.tres" id="35_8w5qg"]
+[ext_resource type="Resource" uid="uid://cuup118iomi4o" path="res://Items/Weapons/Bow.tres" id="36_ic5k1"]
+[ext_resource type="Resource" uid="uid://bay0rtgf4r0d6" path="res://Items/Weapons/Fire.tres" id="37_31se3"]
+[ext_resource type="Resource" uid="uid://dsc6dx7ehbewh" path="res://Items/Consumables/HealthPotion.tres" id="38_otokn"]
 
 [node name="PersistentScene" type="Node" unique_id=1636791970]
 
@@ -50,6 +57,7 @@ script = ExtResource("13_m24nk")
 buildingResources = Array[ExtResource("5_bldg")]([ExtResource("7_keep"), ExtResource("13_5sj8w"), ExtResource("14_fahsq"), ExtResource("15_k0n8c"), ExtResource("6_wall"), ExtResource("16_e83pt"), ExtResource("17_1k4a8"), ExtResource("18_y88g3"), ExtResource("19_muufo"), ExtResource("20_lcopl")])
 tileResources = Array[ExtResource("16_it3ou")]([ExtResource("17_rnrp7"), ExtResource("18_0a6yl"), ExtResource("19_ij3st"), ExtResource("20_mskex"), ExtResource("21_e83pt"), ExtResource("22_1k4a8")])
 commodityResources = Array[ExtResource("23_y88g3")]([ExtResource("8_gold"), ExtResource("9_food"), ExtResource("24_it3ou"), ExtResource("25_rnrp7"), ExtResource("26_0a6yl"), ExtResource("10_iron")])
+itemResources = Array[ExtResource("32_0v1mq")]([ExtResource("33_vd6yj"), ExtResource("34_smdwq"), ExtResource("35_8w5qg"), ExtResource("36_ic5k1"), ExtResource("37_31se3"), ExtResource("38_otokn")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1097275067]
 layer = 10

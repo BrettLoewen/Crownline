@@ -15,6 +15,12 @@ var cities: Dictionary[Vector2i, CityData] = {}
 var units: Dictionary[String, UnitData] = {}
 var playerEmpireId: String = ""
 
+# Item ids start at 1 and increment from there.
+# Initial value is 0, but it is incremented before being used in item creation.
+# An item id of 0 would mean "no item".
+var nextItemId = 0
+var items: Dictionary[int, ItemData] = {}
+
 var activeEmpireIndex: int
 var turn: int = 1
 var maxTurns: int = 300
@@ -47,6 +53,14 @@ func LoadGameData() -> void:
 		units = {}
 		playerEmpireId = ""
 		GenerateV1Data()
+
+
+#region Creators
+func CreateItem(item: Item) -> int:
+	nextItemId += 1
+	var newItem: ItemData = ItemData.new(nextItemId, item)
+	return nextItemId
+
 
 #region Getters
 func GetMapData() -> MapData:
