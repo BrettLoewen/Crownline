@@ -66,6 +66,7 @@ func CreateItem(item: Item) -> int:
 func AssignItemToEmpire(itemId: int, empireId: String) -> void:
 	var item: ItemData = GetItemById(itemId)
 	item.empireId = empireId
+	item.unitId = ""
 
 
 func AssignItemToUnit(itemId: int, unitId: String) -> void:

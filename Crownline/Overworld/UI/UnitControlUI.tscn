@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bnm45n4cy70ml" path="res://Overworld/UI/UnitControlUI.gd" id="2_wuyqp"]
 [ext_resource type="PackedScene" uid="uid://bcktrwo6hab8k" path="res://Overworld/UI/ItemButton.tscn" id="3_0ovmn"]
 
-[node name="UnitControlUI" type="MarginContainer" unique_id=1914047455 node_paths=PackedStringArray("unitNameLabel", "unitInventoryParent", "empireInventoryParent")]
+[node name="UnitControlUI" type="MarginContainer" unique_id=1914047455 node_paths=PackedStringArray("unitNameLabel", "unitInventoryParent", "empireInventoryParent", "itemNameLabel", "equipButton", "unequipButton", "giveButton", "takeButton", "cancelButton")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,6 +21,12 @@ unitNameLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/HBoxConta
 unitInventoryParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/UnitInventory/UnitInventoryParent")
 empireInventoryParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/EmpireInventory/EmpireInventoryParent")
 itemButtonScene = ExtResource("3_0ovmn")
+itemNameLabel = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/ItemNameLabel")
+equipButton = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/EquipButton")
+unequipButton = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/UnequipButton")
+giveButton = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/GiveButton")
+takeButton = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/TakeButton")
+cancelButton = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/CancelButton")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=505985684]
 layout_mode = 2
