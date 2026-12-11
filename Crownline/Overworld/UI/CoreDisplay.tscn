@@ -5,14 +5,15 @@
 [ext_resource type="Script" uid="uid://iqxiajot40i3" path="res://Overworld/UI/CoreUIManager.gd" id="2_nkn37"]
 [ext_resource type="PackedScene" uid="uid://c0ofqymg4oyo6" path="res://Overworld/UI/CommodityDisplay.tscn" id="3_72xgs"]
 [ext_resource type="Script" uid="uid://de65j7s36oakj" path="res://Overworld/UI/TurnDisplay.gd" id="7_bgfib"]
-[ext_resource type="Script" uid="uid://6xrlyscp4eh7" path="res://Overworld/UI/CityBars.gd" id="9_h6bfa"]
-[ext_resource type="PackedScene" uid="uid://dw0xixd31r6q5" path="res://Overworld/UI/CityBar.tscn" id="10_dtuk5"]
+[ext_resource type="Script" uid="uid://6xrlyscp4eh7" path="res://Overworld/UI/AnchoredUI/CityBars.gd" id="9_h6bfa"]
+[ext_resource type="PackedScene" uid="uid://dw0xixd31r6q5" path="res://Overworld/UI/AnchoredUI/CityBar.tscn" id="10_dtuk5"]
 [ext_resource type="PackedScene" uid="uid://dfsolows27c4" path="res://Overworld/UI/PauseMenu.tscn" id="10_qp17h"]
-[ext_resource type="PackedScene" uid="uid://cmi6dylv2odlo" path="res://Overworld/UI/EmpireQuickAccess.tscn" id="11_qp17h"]
+[ext_resource type="PackedScene" uid="uid://d4dvqffysnkaa" path="res://Overworld/UI/UnitControlUI.tscn" id="10_t6mhb"]
+[ext_resource type="PackedScene" uid="uid://cmi6dylv2odlo" path="res://Overworld/UI/QuickAccess/EmpireQuickAccess.tscn" id="11_qp17h"]
 [ext_resource type="PackedScene" uid="uid://bjvkp3naoqtf0" path="res://SharedUI/UnitActionSelector.tscn" id="11_t6mhb"]
-[ext_resource type="PackedScene" uid="uid://cxmw757yc5fud" path="res://Overworld/UI/CityControlUI.tscn" id="12_t6mhb"]
+[ext_resource type="PackedScene" uid="uid://cxmw757yc5fud" path="res://Overworld/UI/CityControlUI/CityControlUI.tscn" id="12_t6mhb"]
 
-[node name="CoreDisplay" type="Control" unique_id=1866020560 node_paths=PackedStringArray("commodityManager", "turnDisplay", "cityBars", "quickAccess", "cityControlUI", "pauseMenu", "unitDisplay", "unitDisplayLabel", "unitActionSelector")]
+[node name="CoreDisplay" type="Control" unique_id=1866020560 node_paths=PackedStringArray("commodityManager", "turnDisplay", "cityBars", "quickAccess", "cityControlUI", "unitControlUI", "pauseMenu", "unitDisplay", "unitDisplayLabel", "unitActionSelector")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,6 +28,7 @@ turnDisplay = NodePath("TurnDisplay")
 cityBars = NodePath("CityBars")
 quickAccess = NodePath("EmpireQuickAccess")
 cityControlUI = NodePath("CityControlUI")
+unitControlUI = NodePath("UnitControlUI")
 pauseMenu = NodePath("PauseMenu")
 unitDisplay = NodePath("UnitDisplay")
 unitDisplayLabel = NodePath("UnitDisplay/MarginContainer/HBoxContainer/UnitNameDisplayLabel")
@@ -115,6 +117,10 @@ grow_vertical = 2
 visible = false
 layout_mode = 1
 
+[node name="UnitControlUI" parent="." unique_id=831561713 instance=ExtResource("10_t6mhb")]
+visible = false
+layout_mode = 1
+
 [node name="PauseMenu" parent="." unique_id=999653066 instance=ExtResource("10_qp17h")]
 visible = false
 layout_mode = 1
@@ -171,9 +177,12 @@ grow_vertical = 2
 [connection signal="pressed" from="TurnDisplay/MarginContainer/VBoxContainer/NextTurnButton" to="TurnDisplay" method="_on_next_turn_button_pressed"]
 [connection signal="cityBarClicked" from="CityBars" to="." method="_on_city_clicked"]
 [connection signal="cityQuickAccessClicked" from="EmpireQuickAccess" to="." method="_on_city_clicked"]
+[connection signal="unitDetailsClicked" from="EmpireQuickAccess" to="." method="_on_unit_details_clicked"]
 [connection signal="unitQuickAccessClicked" from="EmpireQuickAccess" to="." method="_on_unit_clicked"]
 [connection signal="cityUpdated" from="CityControlUI" to="." method="_on_city_control_ui_city_updated"]
 [connection signal="closeClicked" from="CityControlUI" to="." method="_on_city_control_ui_close_clicked"]
+[connection signal="closeClicked" from="UnitControlUI" to="." method="_on_unit_control_ui_close_clicked"]
+[connection signal="unitUpdated" from="UnitControlUI" to="." method="_on_unit_control_ui_unit_updated"]
 [connection signal="resumeGame" from="PauseMenu" to="." method="_on_pause_menu_resume_game"]
 [connection signal="pressed" from="UnitDisplay/MarginContainer/HBoxContainer/SkipButton" to="." method="_on_skip_button_pressed"]
 [connection signal="pressed" from="UnitDisplay/MarginContainer/HBoxContainer/DeselectButton" to="." method="_on_deselect_button_pressed"]

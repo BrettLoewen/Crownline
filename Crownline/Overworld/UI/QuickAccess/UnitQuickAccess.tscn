@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgjjf0hqiwxb"]
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_uh8gy"]
-[ext_resource type="Script" uid="uid://wbqjueq1v5jy" path="res://Overworld/UI/UnitQuickAccess.gd" id="2_dq5ur"]
+[ext_resource type="Script" uid="uid://wbqjueq1v5jy" path="res://Overworld/UI/QuickAccess/UnitQuickAccess.gd" id="2_dq5ur"]
 [ext_resource type="Texture2D" uid="uid://b2r6qbwfmsiye" path="res://Art/Icons/Map.svg" id="3_bbu5t"]
 [ext_resource type="Texture2D" uid="uid://cai0m3bwmx6sx" path="res://Art/Icons/Menu.svg" id="4_3l1uj"]
 

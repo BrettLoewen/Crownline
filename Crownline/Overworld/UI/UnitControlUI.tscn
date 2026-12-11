@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://d4dvqffysnkaa"]
+
+[ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_fadsl"]
+[ext_resource type="Script" uid="uid://bnm45n4cy70ml" path="res://Overworld/UI/UnitControlUI.gd" id="2_wuyqp"]
+[ext_resource type="PackedScene" uid="uid://bcktrwo6hab8k" path="res://Overworld/UI/ItemButton.tscn" id="3_0ovmn"]
+
+[node name="UnitControlUI" type="MarginContainer" unique_id=1914047455 node_paths=PackedStringArray("unitNameLabel", "unitInventoryParent", "empireInventoryParent")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("1_fadsl")
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+script = ExtResource("2_wuyqp")
+unitNameLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/HBoxContainer/UnitNameLabel")
+unitInventoryParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/UnitInventory/UnitInventoryParent")
+empireInventoryParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/EmpireInventory/EmpireInventoryParent")
+itemButtonScene = ExtResource("3_0ovmn")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=505985684]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=150026210]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1923167745]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer" unique_id=88390150]
+layout_mode = 2
+
+[node name="UnitNameLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=598260554]
+layout_mode = 2
+text = "Unit Name"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=846277966]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+text = "Close"
+
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/VBoxContainer" unique_id=193150594]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 1
+
+[node name="Overview" type="MarginContainer" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1184659623]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Inventory" type="MarginContainer" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=761712855]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory" unique_id=518990490]
+layout_mode = 2
+
+[node name="Buildings" type="MarginContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer" unique_id=377864116]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings" unique_id=1898562926]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="UnitInventory" type="ScrollContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer" unique_id=772111948]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 2
+
+[node name="UnitInventoryParent" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/UnitInventory" unique_id=247379474]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer" unique_id=1441742376]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemNameLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=1581353516]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Item Name Placeholder"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EquipButton" type="Button" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=2072197586]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Equip"
+
+[node name="UnequipButton" type="Button" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=270506527]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Unequip"
+
+[node name="GiveButton" type="Button" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=1411046841]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Give"
+
+[node name="TakeButton" type="Button" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=2049224294]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Take"
+
+[node name="CancelButton" type="Button" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer" unique_id=1350088683]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Cancel"
+
+[node name="EmpireInventory" type="ScrollContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer" unique_id=2074010491]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 2
+
+[node name="EmpireInventoryParent" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/EmpireInventory" unique_id=1087988571]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Abilities" type="MarginContainer" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1298816018]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/EquipButton" to="." method="_on_equip_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/UnequipButton" to="." method="_on_unequip_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/GiveButton" to="." method="_on_give_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/TakeButton" to="." method="_on_take_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/TabContainer/Inventory/VBoxContainer/Buildings/HBoxContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

@@ -7,5 +7,4 @@ enum ITEM_TYPE {CONSUMABLE, WEAPON}
 
 @export var name: String
 @export var type: ITEM_TYPE
-
-# Icon variable
+@export var icon: Texture2D

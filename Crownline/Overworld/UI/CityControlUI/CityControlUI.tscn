@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://cxmw757yc5fud"]
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_37qw4"]
-[ext_resource type="Script" uid="uid://b34jxma12ggrd" path="res://Overworld/UI/CityControlUI.gd" id="1_kvc3l"]
-[ext_resource type="Script" uid="uid://qm0rq818fmec" path="res://Overworld/Buildings/Building.gd" id="3_ekyib"]
-[ext_resource type="PackedScene" uid="uid://cspteq6r5ffmg" path="res://Overworld/UI/CityBuildingButton.tscn" id="3_nuvko"]
-[ext_resource type="Resource" uid="uid://bp1sn7fs7yxlr" path="res://Overworld/Buildings/Buildings/Barn.tres" id="4_nuvko"]
-[ext_resource type="Resource" uid="uid://dc7u1gxiohqst" path="res://Overworld/Buildings/Buildings/Farm.tres" id="5_wuk0n"]
-[ext_resource type="Resource" uid="uid://cllurlnwtvryc" path="res://Overworld/Buildings/Buildings/Keep.tres" id="6_0mmu8"]
-[ext_resource type="Resource" uid="uid://i26racy3jp3o" path="res://Overworld/Buildings/Buildings/Walls.tres" id="7_w82o3"]
-[ext_resource type="Resource" uid="uid://ty35u64nv2sp" path="res://Overworld/Buildings/Buildings/BronzeMine.tres" id="9_wuk0n"]
+[ext_resource type="Script" uid="uid://b34jxma12ggrd" path="res://Overworld/UI/CityControlUI/CityControlUI.gd" id="1_kvc3l"]
+[ext_resource type="PackedScene" uid="uid://cspteq6r5ffmg" path="res://Overworld/UI/CityControlUI/CityBuildingButton.tscn" id="3_nuvko"]
 
 [node name="CityControlUI" type="MarginContainer" unique_id=1914047455 node_paths=PackedStringArray("cityNameLabel", "currentBuildingParent", "newBuildingParent")]
 anchors_preset = 15
@@ -16,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 theme = ExtResource("1_37qw4")
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
@@ -26,7 +21,6 @@ cityNameLabel = NodePath("PanelContainer/VBoxContainer/MarginContainer/HBoxConta
 currentBuildingParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Overview/VBoxContainer/Buildings/HBoxContainer/CurrentBuildings/CurrentBuildingsParent")
 newBuildingParent = NodePath("PanelContainer/VBoxContainer/TabContainer/Overview/VBoxContainer/Buildings/HBoxContainer/NewBuildings/NewBuildingsParent")
 cityBuildingButtonScene = ExtResource("3_nuvko")
-buildings = Array[ExtResource("3_ekyib")]([ExtResource("4_nuvko"), ExtResource("5_wuk0n"), ExtResource("6_0mmu8"), ExtResource("7_w82o3"), ExtResource("9_wuk0n")])
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=505985684]
 layout_mode = 2

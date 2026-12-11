@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://b6j7mp63avf6t"]
 
 [ext_resource type="Script" uid="uid://dhj0svn2ia2lu" path="res://Items/Weapon.gd" id="1_2pfdo"]
+[ext_resource type="Texture2D" uid="uid://ddsll1y63h84m" path="res://Art/Icons/Axe.svg" id="1_l6xki"]
 
 [resource]
 script = ExtResource("1_2pfdo")
@@ -10,4 +11,5 @@ hit = 75
 speed = 8
 name = "Bronze Axe"
 type = 1
+icon = ExtResource("1_l6xki")
 metadata/_custom_type_script = "uid://dhj0svn2ia2lu"

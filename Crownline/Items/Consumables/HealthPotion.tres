@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://dsc6dx7ehbewh"]
 
 [ext_resource type="Script" uid="uid://dsvj0x25h2g7l" path="res://Items/Item.gd" id="1_1c54b"]
+[ext_resource type="Texture2D" uid="uid://5fhdvvk5u77r" path="res://Art/Icons/Potion.svg" id="1_oapha"]
 
 [resource]
 script = ExtResource("1_1c54b")
 name = "Health Potion"
+icon = ExtResource("1_oapha")
 metadata/_custom_type_script = "uid://dsvj0x25h2g7l"

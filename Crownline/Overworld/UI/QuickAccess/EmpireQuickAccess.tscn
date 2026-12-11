@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cmi6dylv2odlo"]
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_5u6vy"]
-[ext_resource type="PackedScene" uid="uid://da4mqbr3ftdxo" path="res://Overworld/UI/CityQuickAccess.tscn" id="2_10rj5"]
-[ext_resource type="Script" uid="uid://dqvr5e6oiswok" path="res://Overworld/UI/EmpireQuickAccess.gd" id="2_6382i"]
-[ext_resource type="PackedScene" uid="uid://bgjjf0hqiwxb" path="res://Overworld/UI/UnitQuickAccess.tscn" id="4_6382i"]
+[ext_resource type="PackedScene" uid="uid://da4mqbr3ftdxo" path="res://Overworld/UI/QuickAccess/CityQuickAccess.tscn" id="2_10rj5"]
+[ext_resource type="Script" uid="uid://dqvr5e6oiswok" path="res://Overworld/UI/QuickAccess/EmpireQuickAccess.gd" id="2_6382i"]
+[ext_resource type="PackedScene" uid="uid://bgjjf0hqiwxb" path="res://Overworld/UI/QuickAccess/UnitQuickAccess.tscn" id="4_6382i"]
 
 [node name="EmpireQuickAccess" type="FoldableContainer" unique_id=112152225 node_paths=PackedStringArray("cityQuickAccessGroup", "unitQuickAccessGroup")]
 offset_right = 24.0

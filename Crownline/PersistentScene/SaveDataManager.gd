@@ -58,8 +58,21 @@ func LoadGameData() -> void:
 #region Creators
 func CreateItem(item: Item) -> int:
 	nextItemId += 1
-	ItemData.new(nextItemId, item)
+	items[nextItemId] = ItemData.new(nextItemId, item)
 	return nextItemId
+
+
+#region Modifiers
+func AssignItemToEmpire(itemId: int, empireId: String) -> void:
+	var item: ItemData = GetItemById(itemId)
+	item.empireId = empireId
+
+
+func AssignItemToUnit(itemId: int, unitId: String) -> void:
+	var item: ItemData = GetItemById(itemId)
+	var empireId: String = GetUnit(unitId).empire
+	item.empireId = empireId
+	item.unitId = unitId
 
 
 #region Getters
@@ -109,6 +122,26 @@ func GetUnitsForEmpire(empireId: String) -> Dictionary[String, UnitData]:
 		if unit.empire == empireId:
 			owned.set(unit.name, unit)
 	return owned
+
+
+func GetItemById(itemId: int) -> ItemData:
+	return items[itemId]
+
+
+func GetItemsOfEmpire(empireId: String) -> Array[int]:
+	var itemsOfEmpire: Array[int] = []
+	for item: ItemData in items.values():
+		if item.empireId == empireId:
+			itemsOfEmpire.append(item.id)
+	return itemsOfEmpire
+
+
+func GetItemsOfUnit(unitId: String) -> Array[int]:
+	var itemsOfUnit: Array[int] = []
+	for item: ItemData in items.values():
+		if item.unitId == unitId:
+			itemsOfUnit.append(item.id)
+	return itemsOfUnit
 #endregion
 
 #region Hardcoded data
@@ -217,6 +250,26 @@ func GenerateV1Data() -> void:
 	unitSix.coords = Vector2i(-6, 0)
 	unitSix.appearanceData = ["Chr_ArmLowerLeft_Male_08", "Chr_ArmLowerRight_Male_08", "Chr_ArmUpperLeft_Male_20", "Chr_ArmUpperRight_Male_20", "Chr_Hair_14", "Chr_HandLeft_Male_07", "Chr_HandRight_Male_07", "Chr_Head_Male_00", "Chr_Hips_Male_04", "Chr_LegLeft_Male_04", "Chr_LegRight_Male_04", "Chr_Torso_Male_03"]
 	units.set(unitSix.name, unitSix)
+	
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bronze Spear"))
+	AssignItemToUnit(1, "Dimitri")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bronze Sword"))
+	AssignItemToUnit(2, "Ingrid")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Fire"))
+	AssignItemToUnit(3, "Annette")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bronze Axe"))
+	AssignItemToUnit(4, "Edelgard")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bronze Spear"))
+	AssignItemToUnit(5, "Ferdinand")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Fire"))
+	AssignItemToUnit(6, "Hubert")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bronze Axe"))
+	AssignItemToEmpire(7, "Player")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Health Potion"))
+	AssignItemToEmpire(8, "Player")
+	CreateItem(ResourceManager.instance.GetItemResourceByName("Bow"))
+	AssignItemToEmpire(9, "Player")
+
 
 func _HardcodedCommodityData(empire: EmpireData) -> void:
 	var goldData: CommodityData = CommodityData.new()

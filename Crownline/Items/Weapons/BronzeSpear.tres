@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://4rhl1xy0f1ot"]
 
 [ext_resource type="Script" uid="uid://dhj0svn2ia2lu" path="res://Items/Weapon.gd" id="1_nr6d7"]
+[ext_resource type="Texture2D" uid="uid://dbhoacxadih0l" path="res://Art/Icons/Spear.svg" id="1_vyulu"]
 
 [resource]
 script = ExtResource("1_nr6d7")
@@ -10,4 +11,5 @@ hit = 85
 speed = 8
 name = "Bronze Spear"
 type = 1
+icon = ExtResource("1_vyulu")
 metadata/_custom_type_script = "uid://dhj0svn2ia2lu"

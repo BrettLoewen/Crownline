@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw0xixd31r6q5"]
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_axnbl"]
-[ext_resource type="Script" uid="uid://c61ypdckrr6tr" path="res://Overworld/UI/CityBar.gd" id="1_libgh"]
+[ext_resource type="Script" uid="uid://c61ypdckrr6tr" path="res://Overworld/UI/AnchoredUI/CityBar.gd" id="1_libgh"]
 
 [node name="CityBar" type="PanelContainer" unique_id=1458342976 node_paths=PackedStringArray("nameText")]
 offset_right = 152.0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cspteq6r5ffmg"]
 
 [ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_w84m4"]
-[ext_resource type="Script" uid="uid://bbo2cwjshfhv7" path="res://Overworld/UI/CityBuildingButton.gd" id="2_jjg21"]
+[ext_resource type="Script" uid="uid://bbo2cwjshfhv7" path="res://Overworld/UI/CityControlUI/CityBuildingButton.gd" id="2_jjg21"]
 
 [node name="CityBuildingButton" type="PanelContainer" unique_id=129529298 node_paths=PackedStringArray("nameLabel", "turnsToBuildLabel")]
 offset_right = 10.0

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bcktrwo6hab8k"]
+
+[ext_resource type="Theme" uid="uid://btat2q08l6u07" path="res://Overworld/UI/CoreUI.tres" id="1_hl0e7"]
+[ext_resource type="Script" uid="uid://j31kw4semmkx" path="res://Overworld/UI/ItemButton.gd" id="2_byolk"]
+[ext_resource type="Texture2D" uid="uid://b6t64oyl2kygi" path="res://Art/Icons/Sword.svg" id="2_igsgl"]
+
+[node name="ItemButton" type="PanelContainer" unique_id=1909989483 node_paths=PackedStringArray("iconTexture", "nameLabel")]
+offset_right = 141.0
+offset_bottom = 33.0
+theme = ExtResource("1_hl0e7")
+script = ExtResource("2_byolk")
+iconTexture = NodePath("MarginContainer/HBoxContainer/TextureRect")
+nameLabel = NodePath("MarginContainer/HBoxContainer/RichTextLabel")
+
+[node name="Button" type="Button" parent="." unique_id=1358020330]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=263815931]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1368407750]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=231619257]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("2_igsgl")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer" unique_id=345915271]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+text = "Item Name"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
